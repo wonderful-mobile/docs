@@ -22,7 +22,7 @@
 
 - **KVM & QEMU virtualization:** `vhost-net`, `vhost-vsock`, `vhost-scsi`, Transparent Huge Pages (THP), `io_uring`, seccomp cache, raised `vm.max_map_count` and tunable `halt_poll_ns`.
 - **iDroid & GPU responsiveness:** Fast Mali-G715 DVFS polling/ramp and VM & emulation mode toggle in Wonderful Kernel Manager.
-- **Boot-only pKVM ↔ nVHE switching:** Toggle between protected KVM (pKVM) and non-protected EL2 KVM (nVHE for QEMU) by patching `boot.img` only — leaves `vendor_boot` and `dm-verity` intact.
+- **Boot-only pKVM ↔ nVHE switching:** Toggle between protected KVM (pKVM) and non-protected EL2 KVM (nVHE for QEMU) by patching `boot.img` only, leaving `vendor_boot` and `dm-verity` intact.
 - **Hardware charging & ODPM telemetry:** Hardware charge bypass, PPS wattage/voltage limits, charge-stop thresholds and live ODPM power rail readings.
 - **Factory ASV / ECT FV table reader:** Live read-only inspection of per-domain factory frequency-voltage tables. Production Tensor G4 ACPM firmware hardware-locks voltage writes (`rej-margin-cmd`), so undervolting sliders are intentionally disabled rather than silently doing nothing.
 - **Built-in root & signed metadata:** KernelSU-Next, SUSFS and NoMount v23 with ECDSA P-256 signed build verification.

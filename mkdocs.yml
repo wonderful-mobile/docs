@@ -3,7 +3,7 @@ site_url: !ENV [SITE_URL, "https://wonderful-mobile-docs.techtransthai.org"]
 repo_url: https://github.com/wonderful-mobile/docs
 edit_uri: 'edit/main/docs/'
 
-site_description: Documentation for Wonderful Mobile projects — Wonderful Kernel, Wonderful Kernel Manager, and Tools and Patches.
+site_description: Documentation for Wonderful Kernel, Wonderful Kernel Manager, and Tools and Patches.
 site_author: Wonderful Mobile Project
 
 theme:

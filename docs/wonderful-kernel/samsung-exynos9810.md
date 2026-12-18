@@ -2,9 +2,9 @@
 
 ![Samsung Exynos 9810](../assets/devices/exynos9810.webp){ width="96" }
 
-!!! warning "Optimized for One UI port ROMs — stock / AOSP may bootloop"
+!!! warning "Optimized for One UI port ROMs (stock / AOSP may bootloop)"
     Wonderful Kernel for Exynos 9810 is optimized for **One UI port ROMs**.
-    **Stock One UI and AOSP ROMs may not work or may bootloop** — you have been
+    **Stock One UI and AOSP ROMs may not work or may bootloop.** You have been
     warned. Keep a TWRP backup of your boot image before flashing.
 
 | | |

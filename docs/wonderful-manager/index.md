@@ -81,7 +81,7 @@ device:
 ### Flasher & kernel updater
 
 - Flash AnyKernel3 kernel zips directly from Android to either the **active slot**
-  or the **inactive A/B slot (After OTA)** — preserving Wonderful Kernel,
+  or the **inactive A/B slot (After OTA)**, preserving Wonderful Kernel,
   built-in KernelSU-Next, and optional nVHE (`Disable pKVM`) across Pixel OTAs
-  without needing a PC or `fastboot` — back up active or inactive boot
-  partitions, and check GitHub Releases with SHA-256 manifest verification.
+  without needing a PC or `fastboot`. Also backs up active or inactive boot
+  partitions, and checks GitHub Releases with SHA-256 manifest verification.

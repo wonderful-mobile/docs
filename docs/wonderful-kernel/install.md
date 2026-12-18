@@ -38,7 +38,7 @@ flash the Wonderful Kernel AnyKernel3 zip from Android.
 
 ### 1. Unlock the bootloader
 
-1. Back up all data on the phone — unlocking performs a factory reset.
+1. Back up all data on the phone. Unlocking performs a factory reset.
 2. Enable **Developer options** (Settings → About phone → tap **Build number**
    seven times), then turn on **OEM unlocking** and **USB debugging**.
 3. Follow the official Android bootloader unlocking guide:
@@ -91,7 +91,7 @@ one** of these methods:
 
 !!! warning "Do NOT install the kernel zip as a module"
     If flashing inside KernelSU or KernelSU-Next, use the **AnyKernel3 kernel
-    flash** action — **never** install a kernel `.zip` from the Modules tab.
+    flash** action. **Never** install a kernel `.zip` from the Modules tab.
 
 ### 5. Reboot to bootloader and restore stock `init_boot.img`
 
@@ -119,14 +119,14 @@ version → Kernel version** (or open Wonderful Kernel Manager) to verify
 Applies to Exynos 9810 models (**Galaxy Note 9 `SM-N960F/N`**, **Galaxy S9
 `SM-G960F/N`** and **Galaxy S9+ `SM-G965F/N`**).
 
-!!! warning "One UI port ROMs recommended — stock / AOSP may bootloop"
+!!! warning "One UI port ROMs recommended (stock / AOSP may bootloop)"
     Wonderful Kernel for Exynos 9810 is optimized for **One UI port ROMs**.
-    **Stock One UI and AOSP ROMs may not work or may bootloop** — you have been
+    **Stock One UI and AOSP ROMs may not work or may bootloop.** You have been
     warned. Always take a TWRP backup of your Boot partition first.
 
 ### 1. Unlock the bootloader
 
-1. Back up all data — unlocking wipes the phone and trips Knox permanently.
+1. Back up all data. Unlocking wipes the phone and trips Knox permanently.
 2. Follow the Exynos 9810 / Note 9 bootloader unlock video guide:
    [How to unlock bootloader on Note 9 / Exynos 9810 (YouTube)](https://www.youtube.com/watch?v=3TIhxSPJWZ0).
 3. In brief: enable **Developer options** (tap **Build number** seven times),
@@ -146,7 +146,7 @@ Applies to Exynos 9810 models (**Galaxy Note 9 `SM-N960F/N`**, **Galaxy S9
 Choose the right TWRP `.tar` for your ROM:
 
 - **One UI Ports (recommended):** check your ROM's forum thread for its required
-  TWRP build — most Exynos 9810 One UI ports use the recommended TWRP builds in
+  TWRP build. Most Exynos 9810 One UI ports use the recommended TWRP builds in
   [this Google Drive folder](https://drive.google.com/drive/folders/1uh5HX2dMB3bgLv2UY_kJoRZXqP8Qlt73).
 - **Stock One UI / general use:** download official TWRP `.tar` from
   [twrp.me (Samsung)](https://twrp.me/Devices/Samsung/)
@@ -219,7 +219,7 @@ Video walkthrough:
       until the screen flashes, then press **Volume Up** once more to confirm.
 
 The phone erases itself and reboots. On some firmware the screen stays black
-after the Samsung logo — that is the unlocked-bootloader warning screen; press
+after the Samsung logo. That is the unlocked-bootloader warning screen; press
 **Power** to continue. Complete the initial setup wizard before flashing
 recovery.
 
@@ -229,7 +229,7 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
 
 1. **Download a custom recovery** for `a23xq`:
     - **[Official TWRP](https://twrp.me/samsung/samsunggalaxya23xq.html)** (download the `.tar` directly), or
-    - **[OrangeFox Recovery](https://orangefox.download/device/69396590902e7d0208fec47e)** (extract the downloaded `.zip` — the Odin-flashable recovery `.tar` file is inside the `.zip`).
+    - **[OrangeFox Recovery](https://orangefox.download/device/69396590902e7d0208fec47e)** (extract the downloaded `.zip`; the Odin-flashable recovery `.tar` file is inside the `.zip`).
 2. **Download `vbmeta.img`** from
    [Galaxy6375 Telegram (`vbmeta.img`)](https://t.me/Galaxy6375_chat/600) and
    pack it into **`vbmeta.tar`** (video tutorial:
@@ -240,7 +240,7 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
         2. Right-click `vbmeta.img` (on Windows 11, click **Show more options** first).
         3. Choose **7-Zip → Add to archive...**
         4. Set **Archive format** to `tar` and set the tar/compression format to **`GNU`**.
-        5. Click **OK** — this creates `vbmeta.tar`.
+        5. Click **OK** to create `vbmeta.tar`.
     - **Linux:**
 
         ```bash

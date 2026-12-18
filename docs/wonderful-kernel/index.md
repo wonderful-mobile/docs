@@ -58,7 +58,7 @@ differing only in built-in root manager and SUSFS (see
     - **Google Pixel 9 series (`zumapro`):** Optimized for **stock Google Pixel
       ROM**. Custom AOSP ROMs may work, but are not guaranteed.
     - **Samsung Exynos 9810 (Note 9 / S9 / S9+):** Optimized for **One UI port
-      ROMs**. **Stock One UI and AOSP ROMs may not work or may bootloop** — you
+      ROMs**. **Stock One UI and AOSP ROMs may not work or may bootloop.** You
       have been warned.
     - **Samsung Galaxy A23 5G (`a23xq`):** Made for **stock One UI**, **GSIs**
       and **One UI ports** only. Do not flash it on device-specific AOSP ROMs

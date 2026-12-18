@@ -15,7 +15,7 @@ Custom Android kernels tuned per platform from upstream and OEM kernel source.
 - [Tweaks](wonderful-kernel/tweaks.md): per-device kernel optimizations compared to stock
 - Devices:
     - [Google Pixel 9 series (`zumapro`)](wonderful-kernel/google-zumapro.md)
-    - [Samsung Exynos 9810 — Note 9 / S9 / S9+ (`exynos9810`)](wonderful-kernel/samsung-exynos9810.md)
+    - [Samsung Exynos 9810 (Note 9 / S9 / S9+)](wonderful-kernel/samsung-exynos9810.md)
     - [Samsung Galaxy A23 5G (`a23xq`)](wonderful-kernel/samsung-a23xq.md)
 
 ## Wonderful Kernel Manager

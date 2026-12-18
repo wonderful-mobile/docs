@@ -8,7 +8,7 @@ and patches, and pack a flashable AnyKernel3 zip into `dist/`.
 
 - A 64-bit Linux PC (x86_64), or WSL2 on Windows.
 - About **15–20 GB** of free disk space and **8 GB+** of RAM.
-- Either **Nix** (recommended — works on NixOS and any Linux distro without
+- Either **Nix** (recommended: works on NixOS and any Linux distro without
   installing host build packages), or standard kernel build tools on Ubuntu /
   Debian.
 

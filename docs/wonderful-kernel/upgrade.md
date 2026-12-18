@@ -57,7 +57,7 @@ firmware replaces the stock boot image (and custom recovery on Samsung).
 
 1. Wait until a Wonderful Kernel build supports the new firmware.
 2. Enter Download mode and flash the new firmware (`BL`, `AP`, `CP` and
-   **`HOME_CSC`** — use `HOME_CSC`, not `CSC`, or your data will be wiped):
+   **`HOME_CSC`** (use `HOME_CSC`, not `CSC`, or your data will be wiped):
     - **Odin3 (Windows):** place each file in its slot and click **Start**.
     - **odin4 (Linux):** `sudo odin4 -b BL_*.tar.md5 -a AP_*.tar.md5 -c CP_*.tar.md5 -s HOME_CSC_*.tar.md5 --reboot`
 3. Re-flash TWRP/OrangeFox (plus `vbmeta.tar` on `a23xq`), take a fresh **Boot**
@@ -80,7 +80,7 @@ Wonderful Kernel zip compatible with that OTA's Android/vendor version:
 4. Flash to the inactive slot and reboot. Because the OTA wrote a clean stock
    `init_boot` to the inactive slot and Wonderful Kernel builds KernelSU-Next
    into `boot`, you boot straight into the updated OTA with Wonderful Kernel and
-   root — no PC or `fastboot` required.
+   root, with no PC or `fastboot` required.
 
 #### Option B: Manual stock factory image update
 
