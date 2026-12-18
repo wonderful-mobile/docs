@@ -65,6 +65,25 @@ firmware replaces the stock boot image (and custom recovery on Samsung).
 
 ### Google Pixel 9 series (`zumapro`)
 
+#### Option A: A/B OTA without a PC (using Wonderful Kernel Manager `v1.0.0-alpha.3+`)
+
+When an OTA update finishes installing to the inactive A/B slot (on the
+**"Restart now"** screen, **before** rebooting), and you already have a
+Wonderful Kernel zip compatible with that OTA's Android/vendor version:
+
+1. Do **not** tap Restart yet.
+2. Open **Wonderful Kernel Manager** → **System → Flash to Inactive Slot (After OTA)**
+   and pick the matching Wonderful Kernel zip.
+3. Optional: tap **Backup `_a`/`_b` boot partitions first** to save the OTA's
+   fresh stock boot images. If you use **Disable pKVM (nVHE)**, keep the
+   **Re-apply Disable pKVM (nVHE)** checkbox ticked.
+4. Flash to the inactive slot and reboot. Because the OTA wrote a clean stock
+   `init_boot` to the inactive slot and Wonderful Kernel builds KernelSU-Next
+   into `boot`, you boot straight into the updated OTA with Wonderful Kernel and
+   root — no PC or `fastboot` required.
+
+#### Option B: Manual stock factory image update
+
 1. Download the new stock factory image from
    [Google Factory Images](https://developers.google.com/android/images).
 2. Flash the update **without `-w`** (remove `-w` from `flash-all.sh` /

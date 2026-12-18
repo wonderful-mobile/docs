@@ -62,3 +62,35 @@ Follow the [Samsung Exynos 9810 install guide](install.md#samsung-exynos-9810):
 - Report problems on
   [GitHub](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/issues)
   or in the [Telegram chat](https://t.me/wonderful_mobile_chat).
+
+## Build it yourself {: #build-it-yourself }
+
+```bash
+git clone -b wonderful https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810.git
+cd android_kernel_samsung_exynos9810
+
+# Interactive prompt (uses Nix automatically when available):
+./run.sh
+
+# Non-interactive examples:
+./run.sh --device crownlte --root ksun --susfs --nomount         # Galaxy Note 9 (SM-N960F)
+./run.sh --device star2lte --root ksun --susfs --nomount         # Galaxy S9+ (SM-G965F)
+./run.sh --device starlte  --root ksun --susfs --nomount         # Galaxy S9 (SM-G960F)
+./run.sh --device crownlte --region kor --root ksun --susfs      # Korean N-model (SM-N960N)
+```
+
+The flashable AnyKernel3 zip is written to `dist/`. Useful options (run
+`./build.sh --help` for the full list):
+
+| Option | Meaning |
+|---|---|
+| `-d, --device crownlte\|star2lte\|starlte` | Target model: Note 9 (`crownlte`), S9+ (`star2lte`) or S9 (`starlte`) |
+| `--region eur\|kor` | `eur` (`F` models, default) or `kor` (`N` models) |
+| `-r, --root none\|ksun\|sukisu\|bakasu` | Built-in root manager (default: `none`) |
+| `-s, --susfs` | Add SUSFS (with `ksun`, `sukisu` or `bakasu`) |
+| `--nomount` | Build in NoMount v2.3.1 (mountless module overlay for Linux 4.9) |
+| `--undervolt LIST` | Boot-time voltage margins in µV, e.g. `big=-12500,lit=-12500` (`big`, `lit`, `mif`, `g3d`, `int`) |
+| `--experimental[=LIST]` | Opt-in tuning patches (`touch`, `gpu`, `mif`, `boost`, `wifi`, `kswapd`, `inline`, `carveout`, `relr`) |
+| `--clean` | Delete the device's `out/` directory before building |
+
+See [Building the kernel](../tools/building.md) for prerequisites and Nix setup.

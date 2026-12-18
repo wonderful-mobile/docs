@@ -6,8 +6,8 @@
 telemetry, tuning, audited script modules, per-app profiles and AnyKernel3
 flashing.
 
-- Latest release: [GitHub Releases (`v1.0.0-alpha.2`)](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
-- Direct APK mirror: [`Wonderful_Kernel_Manager_v1.0.0-alpha.2.apk`](https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.2.apk)
+- Latest release: [GitHub Releases (`v1.0.0-alpha.3`)](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+- Direct APK mirror: [`Wonderful_Kernel_Manager_v1.0.0-alpha.3.apk`](https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.3.apk)
 - Source code: [wonderful-mobile/wonderful_manager](https://github.com/wonderful-mobile/wonderful_manager)
 
 ## Screenshots
@@ -80,5 +80,8 @@ device:
 
 ### Flasher & kernel updater
 
-- Flash AnyKernel3 kernel zips directly from Android and check GitHub Releases
-  with SHA-256 manifest verification.
+- Flash AnyKernel3 kernel zips directly from Android to either the **active slot**
+  or the **inactive A/B slot (After OTA)** — preserving Wonderful Kernel,
+  built-in KernelSU-Next, and optional nVHE (`Disable pKVM`) across Pixel OTAs
+  without needing a PC or `fastboot` — back up active or inactive boot
+  partitions, and check GitHub Releases with SHA-256 manifest verification.

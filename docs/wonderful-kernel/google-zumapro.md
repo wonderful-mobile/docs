@@ -66,3 +66,30 @@ Follow the [Google Pixel 9 install guide](install.md#google-pixel-9):
 - Report problems on
   [GitHub](https://github.com/wonderful-mobile/android_kernel_google_zumapro/issues)
   or in the [Telegram chat](https://t.me/wonderful_mobile_chat).
+
+## Build it yourself {: #build-it-yourself }
+
+```bash
+git clone -b wonderful-17 https://github.com/wonderful-mobile/android_kernel_google_zumapro.git
+cd android_kernel_google_zumapro
+
+# On NixOS / distros with Nix:
+nix-shell --run "./build.sh"
+
+# On Ubuntu / Debian / Arch (with standard kernel build packages installed):
+./build.sh
+```
+
+`build.sh` automatically downloads the official GCC 14.2.0 `aarch64`
+cross-toolchain (cached in `~/.cache/wonderful/`) and AnyKernel3, merges
+`wonderful/wonderful.config` over `zumapro_defconfig`, compiles `Image.lz4` +
+`zumapro` DTBs, and packs a flashable zip in `dist/`.
+
+| Option | Meaning |
+|---|---|
+| `--clean` | Wipe `out/zumapro` before building |
+| `--no-ksu` | Build without KernelSU-Next / SUSFS |
+| `--jobs N` | Parallel build jobs (default: all CPU cores) |
+| `--quiet` | Write compiler output only to `out/zumapro/build.log` |
+
+See [Building the kernel](../tools/building.md) for prerequisites and Nix setup.
