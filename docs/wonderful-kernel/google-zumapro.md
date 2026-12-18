@@ -50,6 +50,11 @@ Follow the [Google Pixel 9 install guide](install.md#google-pixel-9):
    [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest),
    [Kernel Flasher (`v1.0.0-alpha21+allow-errors`)](https://github.com/capntrips/KernelFlasher/releases/tag/v1.0.0-alpha21%2Ballow-errors),
    or your root manager's **AnyKernel3 kernel flash** (not module install).
+5. **After flashing, reboot to fastboot / bootloader FIRST** and restore your
+   stock `init_boot.img` from your PC (`fastboot flash init_boot init_boot.img`,
+   then `fastboot reboot`). Because Wonderful Kernel already includes
+   KernelSU-Next built into the kernel, restoring stock `init_boot.img` avoids
+   conflicts with the temporary patched `init_boot`. Then you are good to go.
 
 ## Notes for this phone
 

@@ -73,6 +73,9 @@ firmware replaces the stock boot image (and custom recovery on Samsung).
    KernelSU / KernelSU-Next, and `fastboot flash init_boot kernelsu_patched_*.img`.
 4. Flash the matching Wonderful Kernel zip using Wonderful Kernel Manager,
    Kernel Flasher, or your root manager's AnyKernel3 flasher.
+5. Reboot straight to **bootloader / fastboot first**, restore the clean stock
+   `init_boot.img` (`fastboot flash init_boot init_boot.img`), and then
+   `fastboot reboot`.
 
 ## Go back to stock {: #go-back-to-stock }
 

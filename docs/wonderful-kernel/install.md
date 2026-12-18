@@ -93,9 +93,24 @@ one** of these methods:
     If flashing inside KernelSU or KernelSU-Next, use the **AnyKernel3 kernel
     flash** action — **never** install a kernel `.zip` from the Modules tab.
 
-Reboot when flashing finishes. Check Settings → About phone → **Android version →
-Kernel version** (or open Wonderful Kernel Manager) to verify `Wonderful` and
-the signed build badge.
+### 5. Reboot to bootloader and restore stock `init_boot.img`
+
+**Important:** right after flashing the Wonderful Kernel zip, **reboot into
+fastboot / bootloader FIRST** instead of booting straight to Android (for
+example via your flasher's **Reboot to Bootloader** option, `adb reboot
+bootloader`, or holding **Power + Volume Down** while rebooting).
+
+Because Wonderful Kernel already has KernelSU-Next built into the kernel,
+restore the clean stock `init_boot.img` you saved in step 2 from your PC:
+
+```bash
+fastboot flash init_boot init_boot.img
+fastboot reboot
+```
+
+Once Android boots, you are good to go. Check Settings → About phone → **Android
+version → Kernel version** (or open Wonderful Kernel Manager) to verify
+`Wonderful` and the signed build badge.
 
 ---
 
