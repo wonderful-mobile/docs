@@ -2,12 +2,17 @@
 
 ![Samsung Exynos 9810](../assets/icons/exynos9810.svg){ width="88" }
 
+!!! warning "Optimized for One UI port ROMs — stock / AOSP may bootloop"
+    Wonderful Kernel for Exynos 9810 is optimized for **One UI port ROMs**.
+    **Stock One UI and AOSP ROMs may not work or may bootloop** — you have been
+    warned. Keep a TWRP backup of your boot image before flashing.
+
 | | |
 |---|---|
 | Models | Galaxy Note 9 (`SM-N960F/N`, `crownlte`), Galaxy S9 (`SM-G960F/N`, `starlte`), Galaxy S9+ (`SM-G965F/N`, `star2lte`) |
 | SoC | Samsung Exynos 9810 (4× Mongoose M3, 4× Cortex-A55, Mali-G72 MP18) |
 | Kernel | Linux 4.9.337 (based on duhansysl's `exynos9810-kernel`) |
-| Firmware | Stock One UI & One UI Ports |
+| ROM support | **One UI port ROMs** (stock One UI and AOSP may not work or may bootloop) |
 | Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
 | Status | Experimental |
 | Source | [android_kernel_samsung_exynos9810](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810) |

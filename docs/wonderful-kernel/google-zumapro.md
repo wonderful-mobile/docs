@@ -2,12 +2,18 @@
 
 ![Google Pixel 9 series](../assets/icons/pixel9.svg){ width="88" }
 
+!!! note "ROM compatibility"
+    Wonderful Kernel for `zumapro` is optimized for **stock Google Pixel ROM**
+    (Android 17 CP4A / Android 16). Custom AOSP ROMs may work, but are not
+    officially targeted or guaranteed.
+
 | | |
 |---|---|
 | Models | Pixel 9 (`tokay`), Pixel 9 Pro (`caiman`), Pixel 9 Pro XL (`komodo`), Pixel 9 Pro Fold (`comet`), Pixel 9a (`tegu`) |
 | Codename | `zumapro` |
 | SoC | Google Tensor G4 (1× Cortex-X4, 3× Cortex-A720, 4× Cortex-A520, Mali-G715) |
 | Kernel | Linux 6.1.177 (GKI, based on Android 17 CP4A / Tensynos) |
+| ROM support | Optimized for **stock Google Pixel ROM** (custom AOSP ROMs may work) |
 | Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
 | Status | Experimental |
 | Source | [android_kernel_google_zumapro](https://github.com/wonderful-mobile/android_kernel_google_zumapro) |

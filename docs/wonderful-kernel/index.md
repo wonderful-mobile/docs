@@ -14,11 +14,11 @@ Next: [Install](install.md) · [Upgrade](upgrade.md) · [Wonderful Kernel Manage
 
 ## Devices {: #devices }
 
-| Phone | Models | Codename | Kernel | Manager support | Status |
-|---|---|---|---|---|---|
-| [Google Pixel 9 series](google-zumapro.md) | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a | `zumapro` | Linux 6.1.177 (GKI) | **Full support** | Experimental |
-| [Samsung Galaxy Note 9 / S9 / S9+](samsung-exynos9810.md) | SM-N960F/N, SM-G960F/N, SM-G965F/N | `exynos9810` | Linux 4.9.337 | **Full support** | Experimental |
-| [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E (any a23xq) | `a23xq` | Linux 5.4 (QGKI) | **Root-only** | Beta |
+| Phone | Models | Codename | Kernel | ROM target | Manager support | Status |
+|---|---|---|---|---|---|---|
+| [Google Pixel 9 series](google-zumapro.md) | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a | `zumapro` | Linux 6.1.177 (GKI) | Stock Pixel ROM (AOSP may work) | **Full support** | Experimental |
+| [Samsung Galaxy Note 9 / S9 / S9+](samsung-exynos9810.md) | SM-N960F/N, SM-G960F/N, SM-G965F/N | `exynos9810` | Linux 4.9.337 | One UI port ROMs | **Full support** | Experimental |
+| [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E (any a23xq) | `a23xq` | Linux 5.4 (QGKI) | Stock One UI 6, GSIs, One UI ports | **Root-only** | Beta |
 
 !!! note "Wonderful Kernel Manager on Galaxy A23 5G"
     Galaxy A23 5G works with [Wonderful Kernel Manager](../wonderful-manager/index.md)
@@ -54,10 +54,15 @@ differing only in built-in root manager and SUSFS (see
     and Exynos 9810), unlocking also trips Samsung Knox permanently (Samsung
     Pay, Samsung Pass and Secure Folder stop working).
 
-!!! warning "Galaxy A23 5G ROM compatibility"
-    Wonderful Kernel for the Galaxy A23 5G is made for **stock One UI**,
-    **GSIs** and **One UI ports** only. Do not flash it on device-specific AOSP
-    ROMs such as LineageOS builds for `a23xq`: they will not boot.
+!!! warning "ROM compatibility per device"
+    - **Google Pixel 9 series (`zumapro`):** Optimized for **stock Google Pixel
+      ROM**. Custom AOSP ROMs may work, but are not guaranteed.
+    - **Samsung Exynos 9810 (Note 9 / S9 / S9+):** Optimized for **One UI port
+      ROMs**. **Stock One UI and AOSP ROMs may not work or may bootloop** — you
+      have been warned.
+    - **Samsung Galaxy A23 5G (`a23xq`):** Made for **stock One UI**, **GSIs**
+      and **One UI ports** only. Do not flash it on device-specific AOSP ROMs
+      such as LineageOS builds for `a23xq`: they will not boot.
 
 - Keep a backup of your stock `boot.img` (Samsung) or `init_boot.img` (Pixel 9).
 - Do not make `/vendor` writable just because a third-party module asks you to:

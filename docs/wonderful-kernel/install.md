@@ -32,6 +32,10 @@ Pixel 9 devices use an A/B GKI boot layout (`init_boot` + `boot` + `vendor_boot`
 You root your stock `init_boot.img` first using KernelSU or KernelSU-Next, then
 flash the Wonderful Kernel AnyKernel3 zip from Android.
 
+!!! note "ROM compatibility"
+    Optimized for **stock Google Pixel ROM**. Custom AOSP ROMs may work, but are
+    not guaranteed.
+
 ### 1. Unlock the bootloader
 
 1. Back up all data on the phone — unlocking performs a factory reset.
@@ -99,6 +103,11 @@ the signed build badge.
 
 Applies to Exynos 9810 models (**Galaxy Note 9 `SM-N960F/N`**, **Galaxy S9
 `SM-G960F/N`** and **Galaxy S9+ `SM-G965F/N`**).
+
+!!! warning "One UI port ROMs recommended — stock / AOSP may bootloop"
+    Wonderful Kernel for Exynos 9810 is optimized for **One UI port ROMs**.
+    **Stock One UI and AOSP ROMs may not work or may bootloop** — you have been
+    warned. Always take a TWRP backup of your Boot partition first.
 
 ### 1. Unlock the bootloader
 
