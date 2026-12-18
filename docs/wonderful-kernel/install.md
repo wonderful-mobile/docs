@@ -191,30 +191,27 @@ from [samfw.com](https://samfw.com/) before starting so you can always recover.
 Video walkthrough:
 [How to unlock bootloader on Samsung Galaxy A23 5G (YouTube)](https://www.youtube.com/watch?v=NT7iBvTlRMk).
 
-1. **Remove your screen lock first** (recommended): Settings → Lock screen →
-   Screen lock type → **None**.
-2. If Settings → Developer options shows **OEM unlocking**, turn it on.
-   (To show Developer options: Settings → About phone → Software information →
-   tap **Build number** seven times.)
+!!! warning "Removing your screen lock is required"
+    You **must** set your screen lock to **None** and **reboot the phone**
+    before entering Download mode. If a screen lock (PIN, pattern, password or
+    biometrics) is still enabled, Download mode and the bootloader unlock page
+    will break.
+
+1. **Remove your screen lock and reboot (required):** go to Settings → Lock
+   screen → Screen lock type → **None**, then **reboot your phone**.
+2. **Enable Developer options and turn on OEM unlocking:** go to Settings →
+   About phone → Software information → tap **Build number** seven times, then
+   open Settings → **Developer options** and turn on **OEM unlocking**.
 
     ![Settings, with About phone at the bottom](images/install/01-settings-about-phone.webp){ width="220" loading="lazy" }
     ![About phone, with Software information](images/install/02-about-phone.webp){ width="220" loading="lazy" }
     ![Software information after tapping Build number: Developer mode has been turned on](images/install/03-build-number.webp){ width="220" loading="lazy" }
     ![Developer options now shows at the bottom of Settings](images/install/04-developer-options.webp){ width="220" loading="lazy" }
 
-    On recent firmware **OEM unlocking** may not be listed at all — use
-    Maintenance mode below.
-3. On recent firmware, turn on **Maintenance mode**: Settings → **Device care**
-   → **Maintenance mode** → Turn on, and wait for the phone to restart into
-   Maintenance mode.
-
-    ![Device care, with Maintenance mode under Additional care](images/install/05-device-care.webp){ width="220" loading="lazy" }
-    ![Maintenance mode screen with the Turn on button](images/install/06-maintenance-mode.webp){ width="220" loading="lazy" }
-
-4. Restart the phone while holding **Volume Up + Volume Down** with the USB
-   cable connected to a **computer** (not a wall charger) to enter Download
-   mode.
-5. Unlock confirmation:
+3. **Enter Download mode:** power off (or restart) the phone, then hold
+   **Volume Up + Volume Down** while plugging the USB cable into a **computer**
+   (not a wall charger).
+4. **Unlock confirmation:**
     - **If a bootloader unlock message appears:** hold **Volume Up** for 5–7
       seconds until the confirmation prompt shows, then press **Volume Up** to
       confirm.
