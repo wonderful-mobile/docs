@@ -1,0 +1,142 @@
+<!doctype html>
+{#- Wonderful Mobile theme shared across wonderful-mobile/website and
+    wonderful-mobile/docs. Docs sets extra.site: docs for the sidebar layout. -#}
+<html lang="{{ config.theme.locale|default('en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
+  <title>{% if page and page.title and not page.is_homepage %}{{ page.title }} · {% endif %}{{ config.site_name }}</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#323232" media="(prefers-color-scheme: dark)">
+  {%- if page and page.canonical_url %}
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  {%- endif %}
+  <link rel="icon" href="{{ config.extra.logo }}">
+  <link rel="stylesheet" href="{{ 'css/wonderful.css'|url }}">
+</head>
+<body>
+  <header class="headerbar">
+    <div class="headerbar-inner">
+      {%- if config.extra.site == 'docs' %}
+      <a class="brand" href="{{ config.extra.website_url or nav.homepage.url|url }}">
+        <img src="{{ config.extra.logo }}" alt="" width="36" height="36">
+        <span>Wonderful Mobile</span>
+      </a>
+      {%- else %}
+      <a class="brand" href="{{ nav.homepage.url|url }}">
+        <img src="{{ config.extra.logo }}" alt="" width="36" height="36">
+        <span>Wonderful Mobile</span>
+      </a>
+      {%- endif %}
+      {%- macro nav_links() %}
+        {%- for link in config.extra.header_links %}
+        {%- if config.extra.site == 'docs' %}
+        <a href="{{ config.extra.website_url ~ link.url }}">{{ link.title }}</a>
+        {%- else %}
+        <a href="{{ link.url|url }}"{% if page and page.url == link.url %} class="active" aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endif %}
+        {%- endfor %}
+        {%- if config.extra.site == 'docs' %}
+        <a href="{{ nav.homepage.url|url }}" class="active">Docs</a>
+        {%- else %}
+        <a href="{{ config.extra.docs_url }}">Docs</a>
+        {%- endif %}
+        <a href="{{ config.extra.github }}" target="_blank" rel="noopener">GitHub</a>
+      {%- endmacro %}
+      <nav class="nav-wide" aria-label="Main">{{ nav_links() }}</nav>
+      {#- Phones: a menu button, no JavaScript needed. #}
+      <details class="nav-menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v1.5H1zm0 4.25h14v1.5H1zM1 11.5h14V13H1z"/></svg>
+          Menu
+        </summary>
+        <nav aria-label="Main">{{ nav_links() }}</nav>
+      </details>
+    </div>
+  </header>
+
+  {% block body %}
+  {%- if config.extra.site == 'docs' %}
+  {%- macro nav_item(item) %}
+    {%- if item.children %}
+    <li>
+      <span class="section-title">{{ item.title }}</span>
+      <ul>{% for child in item.children %}{{ nav_item(child) }}{% endfor %}</ul>
+    </li>
+    {%- elif item.is_link %}
+    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+    {%- else %}
+    <li>
+      <a href="{{ item.url|url }}"{% if item.active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- if item.active and page and page.toc %}
+      {%- set headings = page.toc|map(attribute='children')|sum(start=[]) %}
+      {%- if headings %}
+      <ul class="page-toc">
+        {%- for h in headings %}
+        <li><a href="{{ h.url }}">{{ h.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- endif %}
+    </li>
+    {%- endif %}
+  {%- endmacro %}
+  <div class="doc-layout">
+    <aside class="sidebar">
+      <details open>
+        <summary>Pages</summary>
+        <form class="search-box" action="{{ 'search.html'|url }}" role="search">
+          <input type="search" name="q" placeholder="Search docs" aria-label="Search docs">
+        </form>
+        <nav aria-label="Docs">
+          <ul>{% for item in nav %}{{ nav_item(item) }}{% endfor %}</ul>
+        </nav>
+      </details>
+    </aside>
+    <main class="content doc-content">
+      {%- if page %}
+      <div class="breadcrumbs">
+        <a href="{{ nav.homepage.url|url }}">Docs</a>
+        {%- for section in page.ancestors|reverse %}
+        <span class="sep">/</span><span>{{ section.title }}</span>
+        {%- endfor %}
+        {%- if not page.is_homepage %}
+        <span class="sep">/</span><span>{{ page.title }}</span>
+        {%- endif %}
+        {%- if page.edit_url %}
+        <a class="edit" href="{{ page.edit_url }}" target="_blank" rel="noopener">Edit on GitHub</a>
+        {%- endif %}
+      </div>
+      {%- endif %}
+      {% block doc_content %}{{ page.content }}{% endblock %}
+      {%- if page and (page.previous_page or page.next_page) %}
+      <nav class="page-nav" aria-label="Previous and next page">
+        {%- if page.previous_page %}
+        <a class="card prev" href="{{ page.previous_page.url|url }}"><small>Previous</small><strong>{{ page.previous_page.title }}</strong></a>
+        {%- endif %}
+        {%- if page.next_page %}
+        <a class="card next" href="{{ page.next_page.url|url }}"><small>Next</small><strong>{{ page.next_page.title }}</strong></a>
+        {%- endif %}
+      </nav>
+      {%- endif %}
+    </main>
+  </div>
+  <script>
+    /* Phones: start with the page list closed. */
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      document.querySelector('.sidebar > details').removeAttribute('open');
+    }
+  </script>
+  {%- else %}
+  <main class="container content page">
+    {#- "@docs/" links point to the documentation site. -#}
+    {% block content %}{{ page.content|replace('href="@docs/', 'href="' ~ config.extra.docs_url) }}{% endblock %}
+  </main>
+  {%- endif %}
+  {% endblock %}
+
+  <footer class="footer">{{ config.extra.footer }}</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "main.html" %}
+{#- Docs search page. The search plugin copies search/main.js, worker.js and
+    lunr.js into the site and builds search/search_index.json. -#}
+
+{% block doc_content %}
+<div class="search-page">
+  <h1>Search</h1>
+  <form action="" role="search">
+    <input id="mkdocs-search-query" type="search" name="q" placeholder="Search docs" aria-label="Search docs" autofocus>
+  </form>
+  <div id="mkdocs-search-results" class="search-results" data-no-results-text="No results found."></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>var base_url = "{{ base_url }}";</script>
+<script src="{{ 'search/main.js'|url }}" defer></script>
+{% endblock %}

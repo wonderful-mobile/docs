@@ -1,32 +1,41 @@
 # Wonderful Kernel
 
-Wonderful Kernel is a custom Android kernel. We start from the kernel source
-the phone maker publishes for each firmware update, keep everything the phone
-needs to work, and change only what we can explain:
+Wonderful Kernel is a custom Android kernel family. For each phone we start
+from upstream or phone-maker kernel source, keep stock hardware drivers
+working, and apply documented optimizations suited to that SoC.
 
-- **Performance:** built with Clang at -O3 with ThinLTO, tuned for the phone's CPU.
-- **Battery:** schedutil CPU governor and power-efficient workqueues.
-- **Networking:** BBR congestion control with the fq_codel queue.
-- **Samsung Knox removed:** Knox's hypervisor, DEFEX, PROCA, FIVE and Knox network monitoring are switched off, for APatch and root support and less background work.
-- **Root (optional):** KernelSU-Next, SukiSU or BakaSU built in, each with an optional SUSFS variant.
+- **Google Pixel 9 series (`zumapro`):** Android 17 (CP4A) Linux 6.1.177, KVM/QEMU vhost + THP + `io_uring`, iDroid/Mali-G715 DVFS tuning, boot-only pKVM ↔ nVHE toggle, ODPM power rails, hardware PPS charging limits, ECDSA P-256 signed metadata and KernelSU-Next + SUSFS + NoMount v23.
+- **Samsung Exynos 9810 (`crownlte` / `star2lte` / `starlte`):** Linux 4.9.337, full EL2 KVM virtualization, live per-domain undervolting & FV tables, hardware charge bypass & limits, Mali-G72 & Exynos TMU/IPA thermal modes, Samsung Knox disabled, ECDSA P-256 signed metadata and KernelSU-Next + SUSFS + NoMount.
+- **Samsung Galaxy A23 5G (`a23xq`):** Samsung One UI 6 Linux 5.4, Android Clang 12 `-O3` + ThinLTO, WALT scheduler preserved, `schedutil` + power-efficient workqueues, BBR + `fq_codel`, ZRAM LZ4/ZSTD + writeback, Samsung Knox removed and 7 root/Vanilla variants.
 
-We do not overclock or undervolt. Every change is listed on the
-[Tweaks](tweaks.md) page, and the full history is on
-[GitHub](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq).
+Every optimization is documented on [Tweaks](tweaks.md).
 
-Next: [Install](install.md) · [Upgrade](upgrade.md) · [Downloads for the Galaxy A23 5G](samsung-a23xq.md#download)
+Next: [Install](install.md) · [Upgrade](upgrade.md) · [Wonderful Kernel Manager](../wonderful-manager/index.md)
 
-## Devices
+## Devices {: #devices }
 
-| Phone | Model | Codename | Kernel | Firmware | Status |
+| Phone | Models | Codename | Kernel | Manager support | Status |
 |---|---|---|---|---|---|
-| [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E (any a23xq) | a23xq | Linux 5.4 | Stock One UI 6, GSIs, One UI ports | Beta |
+| [Google Pixel 9 series](google-zumapro.md) | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a | `zumapro` | Linux 6.1.177 (GKI) | **Full support** | Experimental |
+| [Samsung Galaxy Note 9 / S9 / S9+](samsung-exynos9810.md) | SM-N960F/N, SM-G960F/N, SM-G965F/N | `exynos9810` | Linux 4.9.337 | **Full support** | Experimental |
+| [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E (any a23xq) | `a23xq` | Linux 5.4 (QGKI) | **Root-only** | Beta |
+
+!!! note "Wonderful Kernel Manager on Galaxy A23 5G"
+    Galaxy A23 5G works with [Wonderful Kernel Manager](../wonderful-manager/index.md)
+    in **Superuser / root mode** (CPU/WALT governors, Adreno 619 KGSL GPU,
+    ZRAM/I/O/TCP, audited script modules, per-app profiles and flasher).
+    Wonderful's ECDSA P-256 build signing and `prctl` protocol are not enabled
+    on `a23xq` yet because on-device testing is paused while the maintainer's
+    A23 5G KG Guard is active.
 
 ## Variants
 
-Each release comes in seven variants. They differ only in the root manager
-built into the kernel and whether SUSFS is included. See
-[Root managers](root-managers.md) to choose.
+**Google Pixel 9 (`zumapro`)** and **Samsung Exynos 9810** experimental builds
+currently ship as an all-in-one **KernelSU-Next + SUSFS + NoMount** zip.
+
+**Samsung Galaxy A23 5G (`a23xq`)** releases offer up to seven variants
+differing only in built-in root manager and SUSFS (see
+[Root managers](root-managers.md)):
 
 | Variant | Root manager | SUSFS |
 |---|---|---|
@@ -38,28 +47,21 @@ built into the kernel and whether SUSFS is included. See
 | BakaSU | [BakaSU](root-managers.md#bakasu) | No |
 | BakaSU-SUSFS | [BakaSU](root-managers.md#bakasu) | [Yes](root-managers.md#susfs) |
 
-There is no official KernelSU variant: KernelSU dropped support for non-GKI
-and GKI 1.0 kernels (Linux older than 5.10). See
-[Root managers](root-managers.md).
-
 ## Before you install
 
-!!! warning "Stock One UI, GSIs and One UI ports only"
+!!! warning "Unlocking the bootloader wipes your phone"
+    Back up all personal data before unlocking. On Samsung phones (Galaxy A23 5G
+    and Exynos 9810), unlocking also trips Samsung Knox permanently (Samsung
+    Pay, Samsung Pass and Secure Folder stop working).
+
+!!! warning "Galaxy A23 5G ROM compatibility"
     Wonderful Kernel for the Galaxy A23 5G is made for **stock One UI**,
-    **GSIs** and **One UI ports**. **Do not use it on device-specific AOSP ROMs**
-    such as LineageOS builds for a23xq: they will not boot. We will start
-    working on a kernel for AOSP ROMs when those ROMs are ready.
+    **GSIs** and **One UI ports** only. Do not flash it on device-specific AOSP
+    ROMs such as LineageOS builds for `a23xq`: they will not boot.
 
-!!! warning
-    Unlocking the bootloader on a Samsung phone trips Knox permanently and
-    wipes your data.
-
-- Wonderful Kernel is in beta. Report problems on
-  [GitHub](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/issues)
-  or in the [Telegram chat](https://t.me/wonderful_mobile_chat).
-- Flash Wonderful Kernel over the stock, unrooted boot image. If you used
-  another kernel or root method before (Edward KernelSU, ro2rw, Magisk), go back
-  to stock first.
-- Do not make your vendor partition writeable because a guide or module asks
-  you to. It can break the camera, and a bad module can stop the phone from
-  booting.
+- Keep a backup of your stock `boot.img` (Samsung) or `init_boot.img` (Pixel 9).
+- Do not make `/vendor` writable just because a third-party module asks you to:
+  it can break the camera or prevent booting.
+- Report bugs on the matching device repository under
+  [github.com/wonderful-mobile](https://github.com/wonderful-mobile) or in the
+  [Telegram chat](https://t.me/wonderful_mobile_chat).

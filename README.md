@@ -1,13 +1,14 @@
 # Wonderful Mobile Docs
 
-This repository holds two MkDocs sites for the Wonderful Mobile Project:
+Documentation site for the Wonderful Mobile Project (Wonderful Kernel,
+Wonderful Kernel Manager, and Tools and Patches).
 
-| Folder | What | Look |
-|---|---|---|
-| `docs/` + `mkdocs.yml` | Documentation: install, upgrade, root managers, devices, building, porting | readthedocs theme, with search |
-| `website/` | Website: home, Wonderful Kernel, download guide, Tools and Patches, our team | GNOME style theme in `website/theme/` |
+The landing website and interactive download wizard live in their own
+repository: [wonderful-mobile/website](https://github.com/wonderful-mobile/website).
 
-Both only need `mkdocs` and `pymdown-extensions`.
+## Requirements
+
+Only `mkdocs` and `pymdown-extensions` (or `nix-shell` via [`shell.nix`](shell.nix)).
 
 ## Running locally
 
@@ -15,25 +16,35 @@ Both only need `mkdocs` and `pymdown-extensions`.
 git clone https://github.com/wonderful-mobile/docs.git
 cd docs/
 
-mkdocs serve -a 127.0.0.1:8000                     # docs
-cd website && DOCS_URL=http://127.0.0.1:8000/ \
-  mkdocs serve -a 127.0.0.1:8001                   # website
+# Serve locally
+mkdocs serve -a 127.0.0.1:8000
+
+# Strict production build
+mkdocs build --strict
 ```
 
-With Nix, prefix each command with `nix-shell --run` (see `shell.nix`).
+With Nix:
 
-In website pages, links written as `@docs/...` point to the docs site. The
-default target is the published docs; `DOCS_URL` overrides it.
+```bash
+nix-shell --run "mkdocs build --strict"
+```
+
+Set `WEBSITE_URL` to override where the top header links point when previewing
+alongside a local checkout of `wonderful-mobile/website` (must end with `/`).
 
 ## Adding a device
 
 1. Add a device page under `docs/wonderful-kernel/` and list it in `mkdocs.yml`.
-2. Add the device to `website/pages/assets/devices.json` so the download guide offers it.
+2. Add bootloader unlock and flashing steps to `docs/wonderful-kernel/install.md`.
+3. Add the device entry in
+   [wonderful-mobile/website](https://github.com/wonderful-mobile/website)
+   (`pages/assets/devices.json` and `pages/wonderful-kernel.md`).
 
 ## Contributing
 
-Create a PR for new devices, extra information, typo fixes, etc.
+Open a pull request for new devices, updated flashing instructions, extra
+documentation, or typo fixes.
 
 ## License
 
-This project is licensed under CC BY-SA 4.0, see [LICENSE](/LICENSE) for more information.
+This project is licensed under CC BY-SA 4.0, see [LICENSE](LICENSE) for more information.

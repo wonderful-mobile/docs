@@ -1,14 +1,18 @@
 site_name: Wonderful Mobile Docs
-site_url: https://wonderful-mobile-docs.techtransthai.org
+site_url: !ENV [SITE_URL, "https://wonderful-mobile-docs.techtransthai.org"]
 repo_url: https://github.com/wonderful-mobile/docs
 edit_uri: 'edit/main/docs/'
 
-site_description: Documentation for Wonderful Mobile projects
+site_description: Documentation for Wonderful Mobile projects — Wonderful Kernel, Wonderful Kernel Manager, and Tools and Patches.
 site_author: Wonderful Mobile Project
 
 theme:
-  name: readthedocs
-  navigation_depth: 3
+  name: null
+  custom_dir: theme
+  locale: en
+  static_templates:
+    - 404.html
+    - search.html
 
 plugins:
   - search
@@ -22,11 +26,31 @@ nav:
       - Root managers: wonderful-kernel/root-managers.md
       - Tweaks: wonderful-kernel/tweaks.md
       - Devices:
+          - Google Pixel 9 series: wonderful-kernel/google-zumapro.md
+          - Samsung Exynos 9810 (Note 9 / S9 / S9+): wonderful-kernel/samsung-exynos9810.md
           - Samsung Galaxy A23 5G: wonderful-kernel/samsung-a23xq.md
+  - Wonderful Kernel Manager: wonderful-manager/index.md
   - Tools and Patches:
       - About: tools/index.md
       - Building the kernel: tools/building.md
       - Porting to your kernel: tools/porting.md
+
+extra:
+  site: docs
+  # The standalone website (https://github.com/wonderful-mobile/website). Must end with "/".
+  website_url: !ENV [WEBSITE_URL, "https://miyabi.mindhas403.dev/wonderful/"]
+  logo: https://dl.techtransthai.org/resources/icons/wonderful-mobile.svg
+  github: https://github.com/wonderful-mobile
+  header_links:
+    - title: Wonderful Kernel
+      url: wonderful-kernel/
+    - title: Manager
+      url: wonderful-manager/
+    - title: Download
+      url: download/
+    - title: Tools and Patches
+      url: tools/
+  footer: Wonderful Mobile is a TechTransThai project. Content licensed under CC BY-SA 4.0.
 
 markdown_extensions:
   - tables

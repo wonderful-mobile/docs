@@ -1,0 +1,57 @@
+# Google Pixel 9 series (`zumapro`)
+
+![Google Pixel 9 series](../assets/icons/pixel9.svg){ width="88" }
+
+| | |
+|---|---|
+| Models | Pixel 9 (`tokay`), Pixel 9 Pro (`caiman`), Pixel 9 Pro XL (`komodo`), Pixel 9 Pro Fold (`comet`), Pixel 9a (`tegu`) |
+| Codename | `zumapro` |
+| SoC | Google Tensor G4 (1× Cortex-X4, 3× Cortex-A720, 4× Cortex-A520, Mali-G715) |
+| Kernel | Linux 6.1.177 (GKI, based on Android 17 CP4A / Tensynos) |
+| Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
+| Status | Experimental |
+| Source | [android_kernel_google_zumapro](https://github.com/wonderful-mobile/android_kernel_google_zumapro) |
+
+## Optimizations for Pixel 9 (`zumapro`)
+
+- **KVM & QEMU virtualization:** `vhost-net`, `vhost-vsock`, `vhost-scsi`, Transparent Huge Pages (THP), `io_uring`, seccomp cache, raised `vm.max_map_count` and tunable `halt_poll_ns`.
+- **iDroid & GPU responsiveness:** Fast Mali-G715 DVFS polling/ramp and VM & emulation mode toggle in Wonderful Kernel Manager.
+- **Boot-only pKVM ↔ nVHE switching:** Toggle between protected KVM (pKVM) and non-protected EL2 KVM (nVHE for QEMU) by patching `boot.img` only — leaves `vendor_boot` and `dm-verity` intact.
+- **Hardware charging & ODPM telemetry:** Hardware charge bypass, PPS wattage/voltage limits, charge-stop thresholds and live ODPM power rail readings.
+- **Factory ASV / ECT FV table reader:** Live read-only inspection of per-domain factory frequency-voltage tables. Production Tensor G4 ACPM firmware hardware-locks voltage writes (`rej-margin-cmd`), so undervolting sliders are intentionally disabled rather than silently doing nothing.
+- **Built-in root & signed metadata:** KernelSU-Next, SUSFS and NoMount v23 with ECDSA P-256 signed build verification.
+
+## Download {: #download }
+
+Current experimental builds are hosted on the
+[Wonderful file mirror](https://miyabi.mindhas403.dev/files/):
+
+- Latest zip:
+  [`Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip`](https://miyabi.mindhas403.dev/files/Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip)
+- Companion app:
+  [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+
+## Install
+
+Follow the [Google Pixel 9 install guide](install.md#google-pixel-9):
+
+1. Unlock the bootloader ([Android official guide](https://source.android.com/docs/core/architecture/bootloader/locking_unlocking)).
+2. Extract stock `init_boot.img` from your matching
+   [Google Factory Image](https://developers.google.com/android/images).
+3. Patch `init_boot.img` using KernelSU or KernelSU-Next and flash it via
+   `fastboot flash init_boot kernelsu_patched_*.img`.
+4. Flash the Wonderful AnyKernel3 zip with
+   [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest),
+   [Kernel Flasher (`v1.0.0-alpha21+allow-errors`)](https://github.com/capntrips/KernelFlasher/releases/tag/v1.0.0-alpha21%2Ballow-errors),
+   or your root manager's **AnyKernel3 kernel flash** (not module install).
+
+## Notes for this phone
+
+- **Do not disable `dm-verity`:** Wonderful Kernel patches `boot.img` only and
+  preserves `vendor_boot`.
+- **Voltage writes are firmware-locked:** Tensor G4 ACPM firmware enforces
+  read-only APM SRAM FV tables. Live ASV/ECT tables remain visible in
+  Wonderful Kernel Manager.
+- Report problems on
+  [GitHub](https://github.com/wonderful-mobile/android_kernel_google_zumapro/issues)
+  or in the [Telegram chat](https://t.me/wonderful_mobile_chat).

@@ -15,12 +15,13 @@ one that matches your kernel variant.
 Not sure? Pick **KernelSU-Next** without SUSFS. If you don't need root, pick
 **Vanilla**; you can still root it later with APatch.
 
-!!! note "Why there is no official KernelSU"
+!!! note "Why non-GKI kernels do not ship official KernelSU"
     [KernelSU](https://github.com/tiann/KernelSU) dropped support for non-GKI
     and GKI 1.0 kernels (Linux older than 5.10). Wonderful Kernel for the
-    Galaxy A23 5G is Linux 5.4, so the official KernelSU cannot be built for
-    it. The three root managers above are KernelSU forks that still support
-    these kernels.
+    Galaxy A23 5G (Linux 5.4) and Exynos 9810 (Linux 4.9) therefore use
+    KernelSU forks that still support non-GKI kernels. On Google Pixel 9
+    (Linux 6.1 GKI), you can patch `init_boot.img` with either KernelSU or
+    KernelSU-Next before flashing Wonderful Kernel.
 
 ## KernelSU-Next {: #kernelsu-next }
 
@@ -29,11 +30,21 @@ Not sure? Pick **KernelSU-Next** without SUSFS. If you don't need root, pick
 A KernelSU fork with extra module features. We use its `legacy` branch, which
 is the one for non-GKI kernels.
 
-KernelSU-Next itself no longer ships SUSFS for non-GKI kernels. The
-KernelSU-Next-SUSFS variant uses sidex15's
+KernelSU-Next only ships SUSFS for GKI 2.0 kernels (Linux 5.10 and newer).
+For the KernelSU-Next-SUSFS variant we add the SUSFS support to the `legacy`
+driver ourselves, ported from sidex15's
 [`legacy-susfs-v2`](https://github.com/sidex15/KernelSU-Next/tree/legacy-susfs-v2)
-branch, which the KernelSU-Next team points to for this. It has no app of its
-own: use the KernelSU-Next manager.
+branch. It has no app of its own: use the KernelSU-Next manager.
+
+!!! warning "Use the matching manager version"
+    The KernelSU-Next manager only works fully when it matches the kernel's
+    internal interface version. A mismatch shows **"Kernel update required"**
+    or a "manager version too low" warning, and hides the Superuser and Module
+    pages.
+
+    Both KernelSU-Next variants need manager
+    [v3.4.2](https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2).
+    The installer also prints the right version when you flash.
 
 ## SukiSU {: #sukisu }
 

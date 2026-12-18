@@ -1,0 +1,59 @@
+# Samsung Exynos 9810 (Note 9 / S9 / S9+)
+
+![Samsung Exynos 9810](../assets/icons/exynos9810.svg){ width="88" }
+
+| | |
+|---|---|
+| Models | Galaxy Note 9 (`SM-N960F/N`, `crownlte`), Galaxy S9 (`SM-G960F/N`, `starlte`), Galaxy S9+ (`SM-G965F/N`, `star2lte`) |
+| SoC | Samsung Exynos 9810 (4× Mongoose M3, 4× Cortex-A55, Mali-G72 MP18) |
+| Kernel | Linux 4.9.337 (based on duhansysl's `exynos9810-kernel`) |
+| Firmware | Stock One UI & One UI Ports |
+| Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
+| Status | Experimental |
+| Source | [android_kernel_samsung_exynos9810](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810) |
+
+## Optimizations for Exynos 9810
+
+- **EL2 KVM virtualization:** Full ARM64 EL2 KVM support with `vhost-net`, `vhost-vsock`, THP, BPF JIT, ARMv8.2 LSE atomics and tunable `kvm.halt_poll_ns` for running Linux/ARM64 VMs in QEMU.
+- **Live undervolting & FV tables:** Optional per-domain voltage margins and live frequency-voltage table control for CPU clusters, GPU, MIF and INT directly in Wonderful Kernel Manager.
+- **GPU & thermal control:** Mali-G72 DVFS tuning and selectable Exynos TMU/IPA thermal modes.
+- **Hardware charging limits:** Charge bypass and current/limit controls exposed through the root-only `prctl` interface.
+- **Samsung Knox removed:** Knox hypervisor, DEFEX, PROCA and FIVE switched off.
+- **Built-in root & signed metadata:** KernelSU-Next, SUSFS and NoMount with ECDSA P-256 signed build verification.
+
+## Download {: #download }
+
+Current experimental builds are hosted on the
+[Wonderful file mirror](https://miyabi.mindhas403.dev/files/):
+
+- Latest Galaxy Note 9 (`SM-N960F` / `crownlte`) zip:
+  [`Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip`](https://miyabi.mindhas403.dev/files/Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip)
+- Companion app:
+  [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+
+!!! note "Galaxy S9 / S9+ builds"
+    Prebuilt zips currently focus on Galaxy Note 9 (`crownlte`). S9 (`starlte`)
+    and S9+ (`star2lte`) defconfigs are in
+    [android_kernel_samsung_exynos9810](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810)
+    if you want to compile for those models.
+
+## Install
+
+Follow the [Samsung Exynos 9810 install guide](install.md#samsung-exynos-9810):
+
+1. Unlock the bootloader ([Note 9 / Exynos 9810 video](https://www.youtube.com/watch?v=3TIhxSPJWZ0)).
+2. Enter Download mode (**Volume Down + Bixby** while plugging USB to PC).
+3. Flash TWRP `.tar` (official from [twrp.me](https://twrp.me/Devices/Samsung/)
+   or recommended One UI Port TWRP from
+   [this Google Drive folder](https://drive.google.com/drive/folders/1uh5HX2dMB3bgLv2UY_kJoRZXqP8Qlt73))
+   via Odin **AP** or **BL** slot.
+4. Install your custom ROM / One UI port if using one, back up **Boot** in TWRP,
+   and flash the Wonderful Kernel zip.
+
+## Notes for this phone
+
+- Live undervolting is optional and starts at `0 mV` stock margins. Test small
+  steps before enabling apply-on-boot so you do not cause random reboots.
+- Report problems on
+  [GitHub](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/issues)
+  or in the [Telegram chat](https://t.me/wonderful_mobile_chat).
