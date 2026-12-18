@@ -1,6 +1,6 @@
 # Google Pixel 9 series (`zumapro`)
 
-![Google Pixel 9 series](../assets/icons/pixel9.svg){ width="88" }
+![Google Pixel 9 series](../assets/devices/zumapro.webp){ width="96" }
 
 !!! note "ROM compatibility"
     Wonderful Kernel for `zumapro` is optimized for **stock Google Pixel ROM**

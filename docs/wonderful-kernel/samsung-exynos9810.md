@@ -1,6 +1,6 @@
 # Samsung Exynos 9810 (Note 9 / S9 / S9+)
 
-![Samsung Exynos 9810](../assets/icons/exynos9810.svg){ width="88" }
+![Samsung Exynos 9810](../assets/devices/exynos9810.webp){ width="96" }
 
 !!! warning "Optimized for One UI port ROMs — stock / AOSP may bootloop"
     Wonderful Kernel for Exynos 9810 is optimized for **One UI port ROMs**.
