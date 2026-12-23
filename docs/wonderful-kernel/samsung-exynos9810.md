@@ -14,7 +14,7 @@
 | Kernel | Linux 4.9.337 (based on duhansysl's `exynos9810-kernel`) |
 | ROM support | **One UI port ROMs** (stock One UI and AOSP may not work or may bootloop) |
 | Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
-| Status | Experimental |
+| Status | Beta (`v1.0.0-beta1`; SukiSU / BakaSU variants are Experimental) |
 | Source | [android_kernel_samsung_exynos9810](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810) |
 
 ## Optimizations for Exynos 9810
@@ -28,19 +28,34 @@
 
 ## Download {: #download }
 
-Current experimental builds are hosted on the
-[Wonderful file mirror](https://miyabi.mindhas403.dev/files/):
+Releases are hosted on
+[GitHub Releases (`v1.0.0-beta1`)](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/tag/v1.0.0-beta1)
+for **Galaxy Note 9 (`SM-N960F` / `crownlte`)**, **Galaxy S9+ (`SM-G965F` / `star2lte`)**,
+and **Galaxy S9 (`SM-G960F` / `starlte`)**:
 
-- Latest Galaxy Note 9 (`SM-N960F` / `crownlte`) zip:
-  [`Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip`](https://miyabi.mindhas403.dev/files/Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip)
+- **KernelSU-Next + SUSFS + NoMount (Recommended, Beta):**
+  - Note 9 (`SM-N960F`): [`Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip)
+  - S9+ (`SM-G965F`): [`Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip)
+  - S9 (`SM-G960F`): [`Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip)
+  - Manager: [KernelSU-Next v3.4.2](https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2) (UAPI v5)
+- **Vanilla (No root, Beta):**
+  - Note 9 (`SM-N960F`): [`Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip)
+  - S9+ (`SM-G965F`): [`Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip)
+  - S9 (`SM-G960F`): [`Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip)
+- **SukiSU + SUSFS + NoMount (Experimental):**
+  - Available for `N960F`, `G965F` and `G960F` on the [GitHub release page](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/tag/v1.0.0-beta1)
+  - Manager: [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0) (UAPI v6)
+- **BakaSU + SUSFS + NoMount (Experimental):**
+  - Available for `N960F`, `G965F` and `G960F` on the [GitHub release page](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/tag/v1.0.0-beta1)
+  - Manager: [BakaSU v1.0.0](https://github.com/Baka-SU/BakaSU/releases/tag/v1.0.0) (UAPI v7)
 - Companion app:
-  [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+  [Wonderful Kernel Manager (`v1.0.0-beta1`)](https://github.com/wonderful-mobile/wonderful_manager/releases/tag/v1.0.0-beta1)
 
-!!! note "Galaxy S9 / S9+ builds"
-    Prebuilt zips currently focus on Galaxy Note 9 (`crownlte`). S9 (`starlte`)
-    and S9+ (`star2lte`) defconfigs are in
+!!! note "Korean N-models (`SM-N960N` / `SM-G960N` / `SM-G965N`)"
+    Prebuilt zips target international `F` (`eur`) models. Korean `N` (`kor`)
+    models can be compiled directly from
     [android_kernel_samsung_exynos9810](https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810)
-    if you want to compile for those models.
+    with `--region kor`.
 
 ## Install
 

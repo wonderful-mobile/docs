@@ -16,8 +16,8 @@ Next: [Install](install.md) · [Upgrade](upgrade.md) · [Wonderful Kernel Manage
 
 | Phone | Models | Codename | Kernel | ROM target | Manager support | Status |
 |---|---|---|---|---|---|---|
-| [Google Pixel 9 series](google-zumapro.md) | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a | `zumapro` | Linux 6.1.177 (GKI) | Stock Pixel ROM (AOSP may work) | **Full support** | Experimental |
-| [Samsung Galaxy Note 9 / S9 / S9+](samsung-exynos9810.md) | SM-N960F/N, SM-G960F/N, SM-G965F/N | `exynos9810` | Linux 4.9.337 | One UI port ROMs | **Full support** | Experimental |
+| [Google Pixel 9 series](google-zumapro.md) | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a | `zumapro` | Linux 6.1.177 (GKI) | Stock Pixel ROM (AOSP may work) | **Full support** | Beta (`v1.0.0-beta1`) |
+| [Samsung Galaxy Note 9 / S9 / S9+](samsung-exynos9810.md) | SM-N960F/N, SM-G960F/N, SM-G965F/N | `exynos9810` | Linux 4.9.337 | One UI port ROMs | **Full support** | Beta (`v1.0.0-beta1`) |
 | [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E (any a23xq) | `a23xq` | Linux 5.4 (QGKI) | Stock One UI 6, GSIs, One UI ports | **Root-only** | Beta |
 
 !!! note "Wonderful Kernel Manager on Galaxy A23 5G"
@@ -30,8 +30,13 @@ Next: [Install](install.md) · [Upgrade](upgrade.md) · [Wonderful Kernel Manage
 
 ## Variants
 
-**Google Pixel 9 (`zumapro`)** and **Samsung Exynos 9810** experimental builds
-currently ship as an all-in-one **KernelSU-Next + SUSFS + NoMount** zip.
+**Google Pixel 9 (`zumapro`)** `v1.0.0-beta1` ships as **KernelSU-Next + SUSFS + NoMount**
+(recommended) or **Vanilla** (no built-in root).
+
+**Samsung Exynos 9810** `v1.0.0-beta1` ships prebuilt zips for Galaxy Note 9 (`SM-N960F`),
+Galaxy S9+ (`SM-G965F`) and Galaxy S9 (`SM-G960F`) in **KernelSU-Next + SUSFS + NoMount**
+and **Vanilla** (Beta channel), plus **SukiSU + SUSFS + NoMount** and **BakaSU + SUSFS + NoMount**
+(Experimental channel).
 
 **Samsung Galaxy A23 5G (`a23xq`)** releases offer up to seven variants
 differing only in built-in root manager and SUSFS (see

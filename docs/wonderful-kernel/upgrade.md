@@ -24,7 +24,7 @@ Android version) → **Kernel version**, or in
    [Galaxy A23 5G](samsung-a23xq.md#download)).
 2. Flash the AnyKernel3 zip:
     - **From Android (any rooted device, including Pixel 9):** use
-      [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest),
+      [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases),
       [Kernel Flasher (`v1.0.0-alpha21+allow-errors`)](https://github.com/capntrips/KernelFlasher/releases/tag/v1.0.0-alpha21%2Ballow-errors),
       or your root manager's **AnyKernel3 kernel flash** (not module install).
     - **From TWRP / OrangeFox (Samsung):** **Install** → select the zip → swipe.

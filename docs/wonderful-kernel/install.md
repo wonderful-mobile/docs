@@ -81,7 +81,7 @@ Download the Wonderful Kernel `zumapro` AnyKernel3 zip from the
 [Pixel 9 device page](google-zumapro.md#download), then flash it using **any
 one** of these methods:
 
-- **[Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest):**
+- **[Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases):**
   open the built-in kernel flasher, select the Wonderful zip and flash.
 - **[Kernel Flasher (`v1.0.0-alpha21+allow-errors`)](https://github.com/capntrips/KernelFlasher/releases/tag/v1.0.0-alpha21%2Ballow-errors):**
   back up your active slot's boot image first, then choose **Flash AK3 Zip** and
@@ -176,7 +176,7 @@ straight into TWRP.
 4. In TWRP, go to **Install**, select the Wonderful Kernel zip and swipe to
    flash, then choose **Reboot → System**.
 5. Install the matching root manager app (see [Step 6: Set up root](#set-up-root))
-   and [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest).
+   and [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases).
 
 ---
 
@@ -323,7 +323,7 @@ For any SUSFS variant, also install the
 root manager.
 
 Optional: install
-[Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+[Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases)
 (full signed kernel control on Pixel 9 and Exynos 9810; Superuser / root tuning
 mode on Galaxy A23 5G).
 
@@ -348,6 +348,6 @@ Go to Settings → About phone → Software information (or Android version) →
 
 If your phone is already rooted (KernelSU, KernelSU-Next, Magisk or APatch),
 you can flash AnyKernel3 zips directly from Android using
-[Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+[Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases)
 or [Kernel Flasher (`v1.0.0-alpha21+allow-errors`)](https://github.com/capntrips/KernelFlasher/releases/tag/v1.0.0-alpha21%2Ballow-errors).
 Back up your stock boot image before flashing.

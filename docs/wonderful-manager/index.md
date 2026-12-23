@@ -6,9 +6,15 @@
 telemetry, tuning, audited script modules, per-app profiles and AnyKernel3
 flashing.
 
-- Latest release: [GitHub Releases (`v1.0.0-alpha.4`)](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
-- Direct APK mirror: [`Wonderful_Kernel_Manager_v1.0.0-alpha.4.apk`](https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.4.apk)
+- Latest release: [GitHub Releases (`v1.0.0-beta1`)](https://github.com/wonderful-mobile/wonderful_manager/releases/tag/v1.0.0-beta1)
+- Direct APK download: [`Wonderful_Kernel_Manager_v1.0.0-beta1.apk`](https://github.com/wonderful-mobile/wonderful_manager/releases/download/v1.0.0-beta1/Wonderful_Kernel_Manager_v1.0.0-beta1.apk)
 - Source code: [wonderful-mobile/wonderful_manager](https://github.com/wonderful-mobile/wonderful_manager)
+
+!!! note "Upgrading from earlier alpha builds"
+    `v1.0.0-beta1` switches to the official Wonderful Mobile release signing
+    key. Users updating from earlier debug-signed `1.0.0-alpha.*` builds need a
+    one-time clean reinstall; all future `beta` and `1.0.0` updates will
+    upgrade in place.
 
 ## Screenshots
 

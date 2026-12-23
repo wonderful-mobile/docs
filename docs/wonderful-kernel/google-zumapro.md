@@ -15,7 +15,7 @@
 | Kernel | Linux 6.1.177 (GKI, based on Android 17 CP4A / Tensynos) |
 | ROM support | Optimized for **stock Google Pixel ROM** (custom AOSP ROMs may work) |
 | Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
-| Status | Experimental |
+| Status | Beta (`v1.0.0-beta1`) |
 | Source | [android_kernel_google_zumapro](https://github.com/wonderful-mobile/android_kernel_google_zumapro) |
 
 ## Optimizations for Pixel 9 (`zumapro`)
@@ -29,13 +29,16 @@
 
 ## Download {: #download }
 
-Current experimental builds are hosted on the
-[Wonderful file mirror](https://miyabi.mindhas403.dev/files/):
+Releases are hosted on
+[GitHub Releases (`v1.0.0-beta1`)](https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/tag/v1.0.0-beta1):
 
-- Latest zip:
-  [`Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip`](https://miyabi.mindhas403.dev/files/Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip)
+- **KernelSU-Next + SUSFS + NoMount (Recommended, Beta):**
+  [`Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip`](https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip)
+  (use [KernelSU-Next Manager v3.4.2](https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2))
+- **Vanilla (No root, Beta):**
+  [`Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip`](https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip)
 - Companion app:
-  [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest)
+  [Wonderful Kernel Manager (`v1.0.0-beta1`)](https://github.com/wonderful-mobile/wonderful_manager/releases/tag/v1.0.0-beta1)
 
 ## Install
 
@@ -47,7 +50,7 @@ Follow the [Google Pixel 9 install guide](install.md#google-pixel-9):
 3. Patch `init_boot.img` using KernelSU or KernelSU-Next and flash it via
    `fastboot flash init_boot kernelsu_patched_*.img`.
 4. Flash the Wonderful AnyKernel3 zip with
-   [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases/latest),
+   [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases),
    [Kernel Flasher (`v1.0.0-alpha21+allow-errors`)](https://github.com/capntrips/KernelFlasher/releases/tag/v1.0.0-alpha21%2Ballow-errors),
    or your root manager's **AnyKernel3 kernel flash** (not module install).
 5. **After flashing, reboot to fastboot / bootloader FIRST** and restore your
@@ -58,6 +61,12 @@ Follow the [Google Pixel 9 install guide](install.md#google-pixel-9):
 
 ## Notes for this phone
 
+- **Built-in root vs. LKM mode:** Wonderful Kernel compiles vendor modules
+  into `vmlinux` (`CONFIG_INTEGRATE_MODULES=y` with GCC 14.2.0) so stock
+  `vendor_dlkm` and `dm-verity` stay untouched. Because external `.ko` module
+  loading is disabled, stock GKI KernelSU LKM (`init_boot.img` patching) cannot
+  load `kernelsu.ko` on this kernel — use the built-in **KernelSU-Next** zip
+  (and restore stock `init_boot.img`), or use **APatch** on the **Vanilla** zip.
 - **Do not disable `dm-verity`:** Wonderful Kernel patches `boot.img` only and
   preserves `vendor_boot`.
 - **Voltage writes are firmware-locked:** Tensor G4 ACPM firmware enforces

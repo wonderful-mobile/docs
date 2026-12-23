@@ -38,7 +38,7 @@ nav:
 extra:
   site: docs
   # The standalone website (https://github.com/wonderful-mobile/website). Must end with "/".
-  website_url: !ENV [WEBSITE_URL, "https://miyabi.mindhas403.dev/wonderful/"]
+  website_url: !ENV [WEBSITE_URL, "https://wonderful-mobile.techtransthai.org/"]
   logo: https://dl.techtransthai.org/resources/icons/wonderful-mobile.svg
   github: https://github.com/wonderful-mobile
   header_links:
