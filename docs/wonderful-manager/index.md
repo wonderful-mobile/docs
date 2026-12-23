@@ -30,14 +30,8 @@ device:
 |---|---|---|
 | **Google Pixel 9 series** (`zumapro`) with Wonderful Kernel | **Full Wonderful support** | ECDSA P-256 signed build verification, root-only `prctl` supercall, live ODPM power rails, read-only ASV/ECT FV table viewer, hardware charge bypass & PPS wattage/voltage/stop limits, Mali-G715 DVFS & VM/iDroid mode, boot-only pKVM ↔ nVHE toggle, thermal controls, CPU/ZRAM/I/O/TCP, audited script modules, per-app profiles, diagnostics and kernel flasher. |
 | **Samsung Exynos 9810** (Note 9 / S9 / S9+) with Wonderful Kernel | **Full Wonderful support** | ECDSA P-256 signed build verification, root-only `prctl` supercall, live CPU/GPU/MIF/INT undervolting & FV tables, hardware charge bypass & current limits, Mali-G72 DVFS, Exynos TMU/IPA thermal modes, EL2 KVM tuning, audited script modules, per-app profiles, diagnostics and kernel flasher. |
-| **Samsung Galaxy A23 5G** (`a23xq`) with Wonderful Kernel | **Superuser / root only** | CPU cluster frequencies & governors (`walt` / `schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling, adrenoboost, clocks), ZRAM/MGLRU/I/O/TCP, stock charging toggles (`input_suspend`, `batt_slate_mode`), audited script modules, per-app profiles, CPU time-in-state, wakeup sources, tabbed log viewer and kernel flasher. |
-| **Any other rooted Android phone** (non-Wonderful kernel) | **Superuser / root only** | Standard root sysfs tuning for Snapdragon (Adreno KGSL / WALT), Mali/Exynos/Tensor and generic `devfreq` GPUs, ZRAM/I/O/TCP, script modules, per-app profiles and diagnostics. |
-
-!!! note "Why Galaxy A23 5G uses root-only mode for now"
-    Wonderful's own P-256 signed `build_info` and `prctl` protocol have not been
-    added to `android_kernel_samsung_a23xq` yet because on-device kernel testing
-    is paused while the maintainer's Galaxy A23 5G Samsung KG Guard is active.
-    Everything that operates through standard root sysfs works on A23 5G today.
+| **Samsung Galaxy A23 5G** (`a23xq`) with Wonderful Kernel | **Full Wonderful support** | ECDSA P-256 signed build verification (`v0.9.0+`), root-only `prctl` supercall, CPU cluster frequencies & governors (`walt` / `schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling, adrenoboost, clocks), ZRAM/MGLRU/I/O/BBRv3, stock charging toggles (`input_suspend`, `batt_slate_mode`), audited script modules, per-app profiles, CPU time-in-state, wakeup sources, tabbed log viewer and kernel flasher. |
+| **Any other rooted Android phone** (non-Wonderful kernel) | **Superuser / root or Shizuku** | Standard root sysfs tuning for Snapdragon (Adreno KGSL / WALT), Mali/Exynos/Tensor and generic `devfreq` GPUs, ZRAM/I/O/TCP, script modules, per-app profiles and diagnostics. Shizuku is supported in both Root mode (full features) and ADB shell mode (`logcat`, process control, refresh rate & animation scale overrides, richer telemetry). |
 
 ## Key features
 

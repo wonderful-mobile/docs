@@ -17,46 +17,45 @@
 | Built from | Samsung open source for firmware A236BXXSEEZB1 |
 | Firmware | Android 14 vendor (One UI 6). Works with stock One UI, GSIs and One UI ports |
 | Recovery | [Official TWRP](https://twrp.me/samsung/samsunggalaxya23xq.html) or [OrangeFox](https://orangefox.download/device/69396590902e7d0208fec47e) (plus `vbmeta.tar`) |
-| Wonderful Kernel Manager | **Superuser / root mode only** (see note below) |
+| Wonderful Kernel Manager | **Full support** (ECDSA P-256 signed `build_info`, root-only `prctl` supercall) |
+| Status | Beta (`v0.9.0`; SukiSU / BakaSU variants are Experimental) |
 | Source | [android_kernel_samsung_a23xq](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq) |
 
-!!! note "Wonderful Kernel Manager support (Root-only)"
-    [Wonderful Kernel Manager](../wonderful-manager/index.md) works on Galaxy
-    A23 5G through **standard superuser / root access**: CPU cluster clocks &
-    governors (`walt` / `schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling,
-    adrenoboost, power levels), ZRAM/memory/I/O/TCP tuning, stock charging
+!!! note "Wonderful Kernel Manager support"
+    Starting with `v0.9.0`, Galaxy A23 5G includes Wonderful's root-only
+    `prctl` supercall and ECDSA P-256 signed `build_info` alongside full
+    Snapdragon 695 / Adreno 619 KGSL tuning: CPU cluster clocks & governors
+    (`walt` / `schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling,
+    adrenoboost, power levels), ZRAM/MGLRU/I/O/BBRv3 tuning, stock charging
     controls, audited script modules, per-app profiles, CPU time-in-state, logs
     and kernel flasher.
-
-    Wonderful's own **ECDSA P-256 build signing and `prctl` protocol** are not
-    built into the `a23xq` kernel yet because on-device testing is paused until
-    the maintainer's Galaxy A23 5G Samsung KG Guard returns to normal.
 
 ## Optimizations for Galaxy A23 5G
 
 - **Compiler & CPU tuning:** Built with Android Clang 12 at `-O3` with ThinLTO, tuned for Cortex-A55/A78 while keeping Samsung's stock WALT scheduler and touch/boost settings.
-- **Battery & memory:** `schedutil` default governor, power-efficient workqueues, debug info stripped, ZRAM with LZ4/ZSTD + writeback, and extra I/O schedulers (Kyber, BFQ, mq-deadline).
-- **Networking:** BBR congestion control and `fq_codel` queueing.
+- **Memory & storage:** Multi-Gen LRU (MGLRU) enabled by default, ZRAM with LZ4/ZSTD + writeback, `schedutil` default governor, power-efficient workqueues, and extra I/O schedulers (Kyber, BFQ, mq-deadline).
+- **Networking:** TCP BBRv3 default congestion control and `fq_codel` queueing.
+- **NoMount v2.3.1 & signed metadata:** Built-in NoMount v2.3.1 VFS path redirection, root-only `prctl` supercall and ECDSA P-256 signed build verification.
 - **Samsung Knox removed:** Knox hypervisor (`uh`, `RKP`, `KDP`), `HDM`, `DEFEX`, `PROCA`, `FIVE` and Knox network monitoring switched off.
-- **Flexible root variants:** Vanilla (APatch-ready), KernelSU-Next, SukiSU or BakaSU, each with optional SUSFS.
+- **Flexible root variants:** Beta builds for Vanilla (APatch-ready), KernelSU-Next and KernelSU-Next-SUSFS (`v3.4.2`), plus Experimental builds for SukiSU (`SukiSU-Nova v3.0.0`) and BakaSU (`v1.0.0`).
 
 ## Download {: #download }
 
 Pick a zip from the
-[latest GitHub release](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/latest)
+[GitHub release (`v0.9.0`)](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/tag/v0.9.0)
 (or older builds on
 [dl.techtransthai.org](https://dl.techtransthai.org/wonderful-mobile/Wonderful-Kernel/a23xq/)).
 Not sure which variant? See [Root managers](root-managers.md).
 
-| Variant | Root manager | SUSFS |
-|---|---|---|
-| Vanilla | None | No |
-| KernelSU-Next | KernelSU-Next | No |
-| KernelSU-Next-SUSFS | KernelSU-Next | Yes |
-| SukiSU | SukiSU | No |
-| SukiSU-SUSFS | SukiSU | Yes |
-| BakaSU | BakaSU | No |
-| BakaSU-SUSFS | BakaSU | Yes |
+| Variant | Root manager | SUSFS | Channel | Zip (`v0.9.0`) |
+|---|---|---|---|---|
+| **Vanilla** | None | No | Beta | [`Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip) |
+| **KernelSU-Next** | [KernelSU-Next v3.4.2](https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2) | No | Beta | [`Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip) |
+| **KernelSU-Next-SUSFS** | [KernelSU-Next v3.4.2](https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2) | Yes (`v2.4.0`) | Beta | [`Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip) |
+| **SukiSU** | [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0) | No | Experimental | [`Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip) |
+| **SukiSU-SUSFS** | [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0) | Yes (`v2.4.0`) | Experimental | [`Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip) |
+| **BakaSU** | [BakaSU v1.0.0](https://github.com/Baka-SU/BakaSU/releases/tag/v1.0.0) | No | Experimental | [`Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip) |
+| **BakaSU-SUSFS** | [BakaSU v1.0.0](https://github.com/Baka-SU/BakaSU/releases/tag/v1.0.0) | Yes (`v2.4.0`) | Experimental | [`Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip) |
 
 Then follow the [Galaxy A23 5G install guide](install.md#samsung-galaxy-a23-5g)
 or [Upgrade](upgrade.md).

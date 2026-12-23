@@ -52,7 +52,7 @@ branch. It has no app of its own: use the KernelSU-Next manager.
 
 A KernelSU fork with SUSFS built in (formerly SukiSU-Ultra, now
 [SukiSU-Nova](https://github.com/SukiSU-Nova/SukiSU-Nova)). Offered as an
-**experimental** variant on Exynos 9810 and as a variant on Galaxy A23 5G.
+**experimental** variant on Exynos 9810 and Galaxy A23 5G.
 Use [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0)
 (UAPI v6).
 
@@ -63,7 +63,7 @@ Use [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag
 A KernelSU fork with SUSFS built in ([Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU)).
 Without SUSFS, BakaSU handles boot scripts, setuid and safe mode itself, so it
 needs fewer kernel hooks than the others. Offered as an **experimental**
-variant on Exynos 9810 and as a variant on Galaxy A23 5G. Use
+variant on Exynos 9810 and Galaxy A23 5G. Use
 [BakaSU v1.0.0](https://github.com/Baka-SU/BakaSU/releases/tag/v1.0.0)
 (UAPI v7).
 
