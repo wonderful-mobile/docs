@@ -9,4 +9,4 @@ steps:
       - apk add mkdocs py3-pymdown-extensions
       - mkdocs build -d /mnt/caddy-sites/wonderful-mobile-docs.techtransthai.org/
     volumes:
-      - /home/yanagi/caddy-sites:/mnt/caddy-sites
+      - /home/core/caddy-sites:/mnt/caddy-sites
