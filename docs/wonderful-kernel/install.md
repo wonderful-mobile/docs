@@ -223,14 +223,18 @@ Video walkthrough:
    (not a wall charger).
 4. **Unlock confirmation:**
     - **If a bootloader unlock message appears:** hold **Volume Up** for 5–7
-      seconds until the confirmation prompt shows, then press **Volume Up** to
-      confirm.
+      seconds (**Device unlock mode**) until the **Unlock bootloader?** screen
+      shows, then press **Volume Up** (**Yes**) to confirm.
     - **If you see a blank blue screen:** hold **Volume Up** for 5–7 seconds
       until the screen flashes, then press **Volume Up** once more to confirm.
 
-The phone erases itself and reboots. On some firmware the screen stays black
-after the Samsung logo. That is the unlocked-bootloader warning screen; press
-**Power** to continue. Complete the initial setup wizard before flashing
+    ![Download mode Warning screen: long-press Volume Up for Device unlock mode](images/install/07-download-mode-warning.webp){ width="220" loading="lazy" }
+    ![Unlock bootloader confirmation screen: press Volume Up for Yes](images/install/08-unlock-bootloader-confirm.webp){ width="220" loading="lazy" }
+    ![Unlocked bootloader warning screen: press Power key to continue](images/install/09-unlocked-warning.webp){ width="220" loading="lazy" }
+
+The phone erases itself and reboots. After the Samsung logo, you will see the
+unlocked-bootloader warning screen (on some firmware it may appear blank black);
+press **Power** to continue. Complete the initial setup wizard before flashing
 recovery.
 
 !!! warning "Do not re-lock the bootloader"
@@ -246,7 +250,7 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
 1. **Download a custom recovery** for `a23xq`:
     - **[Official TWRP](https://twrp.me/samsung/samsunggalaxya23xq.html)** (download the `.tar` directly), or
     - **[OrangeFox Recovery](https://orangefox.download/device/69396590902e7d0208fec47e)** (extract the downloaded `.zip`; the Odin-flashable recovery `.tar` file is inside the `.zip`).
-2. **Get a disabled `vbmeta.tar`** (choose either option):
+2. **Get a disabled `vbmeta.tar`** (choose any option):
 
     **Option A: Download ready-to-flash `vbmeta.tar` (recommended)**
 
@@ -298,6 +302,13 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
             gtar --format=gnu -cvf vbmeta.tar vbmeta.img
             # or: COPYFILE_DISABLE=1 tar --format ustar -cvf vbmeta.tar vbmeta.img
             ```
+
+    **Option C: Download from Telegram (`@Galaxy6375_chat`)**
+
+    Download the pre-patched [`vbmeta.img` from Galaxy6375 Telegram](https://t.me/Galaxy6375_chat/600),
+    then pack it into `vbmeta.tar` using 7-Zip (`Archive format: tar`, `GNU`) or
+    `tar --format=gnu -cvf vbmeta.tar vbmeta.img` (video tutorial:
+    [how to make `vbmeta.tar`](https://t.me/Galaxy6375_chat/16022)).
 
 ### 3. Flash recovery and `vbmeta.tar`
 
