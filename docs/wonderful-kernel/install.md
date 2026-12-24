@@ -201,12 +201,22 @@ Video walkthrough:
    screen → Screen lock type → **None**, then **reboot your phone**.
 2. **Enable Developer options and turn on OEM unlocking:** go to Settings →
    About phone → Software information → tap **Build number** seven times, then
-   open Settings → **Developer options** and turn on **OEM unlocking**.
+   open Settings → **Developer options**, tap **OEM unlocking**, and tap
+   **Enable** at the warning prompt.
 
     ![Settings, with About phone at the bottom](images/install/01-settings-about-phone.webp){ width="220" loading="lazy" }
     ![About phone, with Software information](images/install/02-about-phone.webp){ width="220" loading="lazy" }
     ![Software information after tapping Build number: Developer mode has been turned on](images/install/03-build-number.webp){ width="220" loading="lazy" }
     ![Developer options now shows at the bottom of Settings](images/install/04-developer-options.webp){ width="220" loading="lazy" }
+    ![Allow OEM unlocking confirmation prompt in Developer options](images/install/05-oem-unlocking-confirm.webp){ width="220" loading="lazy" }
+    ![OEM unlocking switched on in Developer options](images/install/06-oem-unlocking-enabled.webp){ width="220" loading="lazy" }
+
+    !!! note "OEM unlocking toggle missing?"
+        Connect the phone to Wi-Fi or mobile data and wait for Samsung's
+        VaultKeeper / Knox Guard check-in to complete (a reboot may be needed).
+        If the phone was previously purchased on finance, make sure the finance
+        partner has released it (`KNOX OFF`) and allow time for the device to
+        check in.
 
 3. **Enter Download mode:** power off (or restart) the phone, then hold
    **Volume Up + Volume Down** while plugging the USB cable into a **computer**
@@ -223,6 +233,12 @@ after the Samsung logo. That is the unlocked-bootloader warning screen; press
 **Power** to continue. Complete the initial setup wizard before flashing
 recovery.
 
+!!! warning "Do not re-lock the bootloader"
+    Once you unlock a Samsung device (which permanently trips the Knox warranty
+    fuse), **do not re-lock the bootloader**. Re-locking after Knox has been
+    tripped can trap Knox Guard in an `Active` state and hide the **OEM
+    unlocking** toggle again.
+
 ### 2. Prepare recovery and `vbmeta.tar`
 
 You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
@@ -230,37 +246,58 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
 1. **Download a custom recovery** for `a23xq`:
     - **[Official TWRP](https://twrp.me/samsung/samsunggalaxya23xq.html)** (download the `.tar` directly), or
     - **[OrangeFox Recovery](https://orangefox.download/device/69396590902e7d0208fec47e)** (extract the downloaded `.zip`; the Odin-flashable recovery `.tar` file is inside the `.zip`).
-2. **Download `vbmeta.img`** from
-   [Galaxy6375 Telegram (`vbmeta.img`)](https://t.me/Galaxy6375_chat/600) and
-   pack it into **`vbmeta.tar`** (video tutorial:
-   [how to make `vbmeta.tar`](https://t.me/Galaxy6375_chat/16022)):
+2. **Get a disabled `vbmeta.tar`** (choose either option):
 
-    - **Windows (7-Zip):**
-        1. Install [7-Zip](https://www.7-zip.org/) if you do not have it yet.
-        2. Right-click `vbmeta.img` (on Windows 11, click **Show more options** first).
-        3. Choose **7-Zip → Add to archive...**
-        4. Set **Archive format** to `tar` and set the tar/compression format to **`GNU`**.
-        5. Click **OK** to create `vbmeta.tar`.
-    - **Linux:**
+    **Option A: Download ready-to-flash `vbmeta.tar` (recommended)**
 
-        ```bash
-        tar --format=gnu -cvf vbmeta.tar vbmeta.img
-        ```
+    Download directly from the
+    [Galaxy A23 5G GitHub release](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/tag/v0.9.0)
+    (no Telegram or manual `.tar` packing required):
 
-    - **macOS:**
-        With GNU `tar` via Homebrew (`brew install gnu-tar`, recommended so Odin
-        receives an exact GNU tar header):
+    - **For Odin3 / `odin4`:** [`vbmeta.tar`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/vbmeta.tar)
+      ([`.sha256`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/vbmeta.tar.sha256))
+    - **For Heimdall:** [`vbmeta.img`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/vbmeta.img)
+      ([`.sha256`](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/vbmeta.img.sha256))
 
-        ```bash
-        gtar --format=gnu -cvf vbmeta.tar vbmeta.img
-        ```
+    **Option B: Make your own patched `vbmeta.tar` from your stock firmware**
 
-        Or using macOS's built-in BSD `tar` (with `COPYFILE_DISABLE=1` so no
-        `._vbmeta.img` AppleDouble metadata file is added):
+    If you prefer to patch your own firmware's `vbmeta.img` (works on any
+    firmware revision), disabling AVB verification is a single-byte change at
+    offset `0x7B` (decimal `123`) in the `AVB0` header (`0x00` → `0x03`, setting
+    `HASHTREE_DISABLED | VERIFICATION_DISABLED`):
 
-        ```bash
-        COPYFILE_DISABLE=1 tar --format ustar -cvf vbmeta.tar vbmeta.img
-        ```
+    1. **Extract `vbmeta.img` from your stock firmware:** open the `AP_*.tar.md5`
+       file from your SamFW firmware zip (with 7-Zip or `tar`), extract
+       `vbmeta.img.lz4`, and decompress it to raw `vbmeta.img`:
+        - **Linux / macOS:** `lz4 -d vbmeta.img.lz4 vbmeta.img`
+        - **Windows:** extract `vbmeta.img.lz4` using
+          [7-Zip-ZS](https://github.com/mcmilk/7-Zip-zstd/releases) (standard
+          7-Zip does not decompress `.lz4`).
+    2. **Patch byte `0x7B` to `0x03` and pack `vbmeta.tar`:**
+        - **Any OS with Python 3 (patches and creates GNU `vbmeta.tar` in one command):**
+
+            ```bash
+            python3 -c "import tarfile; d = bytearray(open('vbmeta.img','rb').read()); assert d[:4] == b'AVB0', 'Decompress .lz4 first'; d[0x7B] = 0x03; open('vbmeta.img','wb').write(d); t = tarfile.open('vbmeta.tar','w',format=tarfile.GNU_FORMAT); t.add('vbmeta.img'); t.close()"
+            ```
+
+        - **Windows GUI (HxD + 7-Zip, no Python):**
+            1. Open raw `vbmeta.img` in [HxD](https://mh-nexus.de/en/hxd/) and
+               confirm the first four bytes are `41 56 42 30` (`AVB0`).
+            2. Press `Ctrl+G`, enter `7B`, change that byte from `00` to `03`,
+               and save.
+            3. Right-click the patched `vbmeta.img` → **7-Zip → Add to archive...**,
+               set **Archive format** to `tar` and tar format to **`GNU`**, and
+               click **OK** to create `vbmeta.tar`.
+        - **Linux / macOS manual `tar` (if patching with a hex editor):**
+
+            ```bash
+            # Linux (GNU tar)
+            tar --format=gnu -cvf vbmeta.tar vbmeta.img
+
+            # macOS (Homebrew gnu-tar, or built-in BSD tar without ._ metadata)
+            gtar --format=gnu -cvf vbmeta.tar vbmeta.img
+            # or: COPYFILE_DISABLE=1 tar --format ustar -cvf vbmeta.tar vbmeta.img
+            ```
 
 ### 3. Flash recovery and `vbmeta.tar`
 
@@ -324,8 +361,7 @@ root manager.
 
 Optional: install
 [Wonderful Kernel Manager](https://github.com/wonderful-mobile/wonderful_manager/releases)
-(full signed kernel control on Pixel 9 and Exynos 9810; Superuser / root tuning
-mode on Galaxy A23 5G).
+(full signed kernel control on Pixel 9, Exynos 9810 and Galaxy A23 5G `v0.9.0+`).
 
 ## Check that it worked
 
