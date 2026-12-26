@@ -20,6 +20,7 @@ flashing.
 
 ![Wonderful Kernel Manager on Google Pixel 9 Pro XL](../assets/screenshots/overview-pixel.png){ width="260" loading="lazy" }
 ![Wonderful Kernel Manager on Samsung Galaxy Note 9](../assets/screenshots/overview-exynos.png){ width="260" loading="lazy" }
+![Wonderful Kernel Manager on Samsung Galaxy A23 5G](../assets/screenshots/overview-a23xq.png){ width="260" loading="lazy" }
 
 ## Support levels
 

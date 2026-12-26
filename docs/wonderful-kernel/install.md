@@ -360,16 +360,29 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
     If you already had TWRP / OrangeFox working and booting Android, **do not**
     Format Data.
 
-1. In TWRP or OrangeFox, go to **Backup**, select **Boot**, and swipe. Copy
+1. *(First-time TWRP / OrangeFox on stock One UI only)* Go to **Wipe → Format
+   Data**, type `yes`, confirm, then choose **Reboot → Recovery** so internal
+   storage (`/sdcard`) is decrypted and writable (otherwise TWRP cannot save
+   backups to internal storage and Android will not boot).
+
+    ![TWRP main menu showing Install, Wipe, Backup and Reboot](images/install/10-twrp-home.webp){ width="220" loading="lazy" }
+    ![TWRP Wipe screen showing the Format Data button](images/install/11-twrp-wipe-format-data.webp){ width="220" loading="lazy" }
+    ![TWRP Format Data confirmation with yes entered](images/install/12-twrp-format-data-yes.webp){ width="220" loading="lazy" }
+
+2. In TWRP or OrangeFox, go to **Backup**, select **Boot**, and swipe. Copy
    the backup folder to your computer so you can return to stock at any time.
-2. *(First-time TWRP / OrangeFox on stock One UI only)* Go to **Wipe → Format
-   Data**, type `yes`, and confirm.
+
+    ![TWRP Backup screen with Boot selected](images/install/13-twrp-backup-boot.webp){ width="220" loading="lazy" }
+
 3. Download the Wonderful Kernel zip from the
    [Galaxy A23 5G device page](samsung-a23xq.md#download) and flash it via
    **Advanced → ADB Sideload** (`adb sideload Wonderful-*.zip`), from a microSD
    card / USB OTG, or by pushing it to `/sdcard/` (`adb push`) and choosing
    **Install**.
 4. Swipe to flash, then choose **Reboot → System**.
+
+    ![TWRP Install Zip screen queued with the Wonderful Kernel zip](images/install/14-twrp-install-zip.webp){ width="220" loading="lazy" }
+    ![TWRP Install Zip completed successfully with Reboot System button](images/install/15-twrp-flash-done.webp){ width="220" loading="lazy" }
 
 When updating or flashing on an already-working TWRP setup, the zip only
 replaces the kernel and leaves your apps and data intact.
