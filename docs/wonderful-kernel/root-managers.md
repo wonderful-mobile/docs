@@ -56,6 +56,12 @@ A KernelSU fork with SUSFS built in (formerly SukiSU-Ultra, now
 Use [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0)
 (UAPI v6).
 
+!!! note "Linux 4.9 / 5.4 feature limits in SukiSU-Nova"
+    On non-GKI kernels (Exynos 9810 Linux 4.9 and Galaxy A23 5G Linux 5.4),
+    **Hide SELinux modifications** is disabled upstream below Linux 5.10 and
+    **AVC log spoofing** is not implemented in SukiSU-Nova `v3.0.0`. If you
+    need those toggles on Linux 5.4 / 4.9, use **KernelSU-Next**.
+
 ## BakaSU {: #bakasu }
 
 ![BakaSU logo](../assets/logos/bakasu.svg){ width="140" }

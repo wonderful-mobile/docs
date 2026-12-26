@@ -245,6 +245,12 @@ recovery.
 
 ### 2. Prepare recovery and `vbmeta.tar`
 
+!!! note "Already have TWRP / OrangeFox installed?"
+    If TWRP or OrangeFox is already installed and your phone boots Android
+    normally, **skip Steps 2 and 3** (you do **not** need to flash `vbmeta.tar`
+    or `vbmeta.img` again in TWRP). Jump straight to
+    [Step 4](#4-back-up-boot-and-flash-wonderful-kernel).
+
 You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
 
 1. **Download a custom recovery** for `a23xq`:
@@ -343,16 +349,30 @@ You need **both** a custom recovery `.tar` and a disabled `vbmeta.tar`:
 
 ### 4. Back up Boot and flash Wonderful Kernel
 
+!!! warning "First time installing TWRP / OrangeFox on stock One UI?"
+    If you just flashed custom recovery for the first time on stock One UI,
+    you **must** run **Wipe → Format Data** (type `yes`) in TWRP / OrangeFox
+    before rebooting to Android, or the phone will not boot. Because Format
+    Data erases internal storage (`/sdcard`), copy the kernel zip **after**
+    formatting data, put it on a microSD card / USB OTG, or flash it via
+    **Advanced → ADB Sideload** (`adb sideload Wonderful-*.zip`).
+
+    If you already had TWRP / OrangeFox working and booting Android, **do not**
+    Format Data.
+
 1. In TWRP or OrangeFox, go to **Backup**, select **Boot**, and swipe. Copy
    the backup folder to your computer so you can return to stock at any time.
-2. Download the Wonderful Kernel zip from the
-   [Galaxy A23 5G device page](samsung-a23xq.md#download) and copy it to your
-   phone (or use **ADB Sideload**).
-3. Go to **Install**, select the Wonderful Kernel zip, swipe to flash, and
-   choose **Reboot → System**.
+2. *(First-time TWRP / OrangeFox on stock One UI only)* Go to **Wipe → Format
+   Data**, type `yes`, and confirm.
+3. Download the Wonderful Kernel zip from the
+   [Galaxy A23 5G device page](samsung-a23xq.md#download) and flash it via
+   **Advanced → ADB Sideload** (`adb sideload Wonderful-*.zip`), from a microSD
+   card / USB OTG, or by pushing it to `/sdcard/` (`adb push`) and choosing
+   **Install**.
+4. Swipe to flash, then choose **Reboot → System**.
 
-The zip only replaces the kernel. Your apps, data and the rest of the boot
-image stay intact.
+When updating or flashing on an already-working TWRP setup, the zip only
+replaces the kernel and leaves your apps and data intact.
 
 ---
 
