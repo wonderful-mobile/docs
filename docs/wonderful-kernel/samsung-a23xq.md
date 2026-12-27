@@ -30,12 +30,26 @@
     controls, audited script modules, per-app profiles, CPU time-in-state, logs
     and kernel flasher.
 
-## Optimizations for Galaxy A23 5G
+## Testing version 0.9.5
+
+All eleven 0.9.5 packages include built-in NoMount v2.4.0. Manager shows **Built-in** on the Device page. Check **Settings → About phone → Software information → Kernel version** or run `uname -r` before choosing an archive.
+
+| Installed Linux version | ZIP name includes | Requirements |
+|---|---|---|
+| 5.4.254 | `Linux-5.4.254` | Matching stock vendor files. Seven builds including optional SUSFS. |
+| 6.1.145 | `Linux-6.1.145` | Experimental One UI 6.1 port with matching 6.1.145 vendor, vendor_boot and DTBO, supported LXS/TD4375 panel and original graphics module. Four builds. |
+
+!!! warning "Use the installed kernel line"
+    A ZIP replaces the kernel only. It cannot migrate between vendor stacks. Keep a working recovery and a complete matching backup before testing. Early boot SMMU faults are under investigation on the 6.1 port. The 6.1 kernel release string stays at `6.1.145-android14-0-a23xq` for module version matching. Matching the version alone does not guarantee that all vendor modules will load. Manager reads `0.9.5` from signed build information.
+
+Start with Balanced and leave Apply on Boot off while testing. With 5.4, Gaming uses Adaptive AdrenoBoost when available. With 6.1, native GPU boost is optional. Compare the same workload at similar temperatures before deciding whether to keep it.
+
+## Optimizations for Galaxy A23 5G on Linux 5.4
 
 - **Compiler & CPU tuning:** Built with Android Clang 12 at `-O3` with ThinLTO, tuned for Cortex-A55/A78 while keeping Samsung's stock WALT scheduler and touch/boost settings.
 - **Memory & storage:** Multi-Gen LRU (MGLRU) enabled by default, ZRAM with LZ4/ZSTD + writeback, `schedutil` default governor, power-efficient workqueues, and extra I/O schedulers (Kyber, BFQ, mq-deadline).
 - **Networking:** TCP BBRv3 default congestion control and `fq_codel` queueing.
-- **NoMount v2.3.1 & signed metadata:** Built-in NoMount v2.3.1 VFS path redirection, root-only `prctl` supercall and ECDSA P-256 signed build verification.
+- **Build verification** uses ECDSA P-256 signed metadata.
 - **Samsung Knox removed:** Knox hypervisor (`uh`, `RKP`, `KDP`), `HDM`, `DEFEX`, `PROCA`, `FIVE` and Knox network monitoring switched off.
 - **Flexible root variants:** Beta builds for Vanilla (APatch-ready), KernelSU-Next and KernelSU-Next-SUSFS (`v3.4.2`), plus Experimental builds for SukiSU (`SukiSU-Nova v3.0.0`) and BakaSU (`v1.0.0`).
 
