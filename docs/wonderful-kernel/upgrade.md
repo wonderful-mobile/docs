@@ -3,6 +3,9 @@
 How to move to a newer Wonderful Kernel release, switch variants, update
 firmware, or return to stock. First time? See [Install](install.md).
 
+!!! warning "Galaxy A23 5G"
+    Confirm the [installed Linux line and vendor](samsung-a23xq.md#compatibility). The instructions here cover public kernel-only updates on a compatible stack. The same root variant can exist on incompatible kernel lines. For 5.4 ↔ 6.1 migrations, use the [private Smart guide](samsung-a23xq.md#smart). Restoring only Boot after a full migration can leave the phone unable to start.
+
 ## Which case are you in?
 
 | You want to | Do this |
@@ -98,7 +101,7 @@ Wonderful Kernel zip compatible with that OTA's Android/vendor version:
 
 ## Go back to stock {: #go-back-to-stock }
 
-- **Samsung:** restore your TWRP/OrangeFox **Boot** backup, or flash stock
+- **Samsung after a kernel-only installation:** restore your TWRP/OrangeFox **Boot** backup, or flash stock
   `boot.img`. To remove custom recovery too, flash stock firmware with
   `HOME_CSC` in Odin3 / `odin4`.
 - **Google Pixel 9:** reboot to bootloader and flash the stock `boot.img` and

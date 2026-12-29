@@ -1,5 +1,9 @@
 # Wonderful Mobile Docs
 
+[Website](https://wonderful-mobile.github.io/website/) · [Documentation](https://wonderful-mobile-docs.techtransthai.org/) · [Docs mirror](https://wonderful-mobile.github.io/docs/)
+
+Pushes to `main` deploy to GitHub Pages via Actions and to the existing Caddy host via Woodpecker. The Pages workflow sets `SITE_URL` for the project path. Use relative page and asset links so both deployments work. The preferred URLs above are used for canonical links.
+
 Documentation site for the Wonderful Mobile Project (Wonderful Kernel,
 Wonderful Kernel Manager, and Tools and Patches).
 

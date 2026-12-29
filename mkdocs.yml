@@ -19,6 +19,8 @@ plugins:
 
 nav:
   - Home: index.md
+  - Releases and known issues: releases.md
+  - Troubleshooting: troubleshooting.md
   - Wonderful Kernel:
       - About: wonderful-kernel/index.md
       - Install: wonderful-kernel/install.md
@@ -36,9 +38,10 @@ nav:
       - Porting to your kernel: tools/porting.md
 
 extra:
+  canonical_base: https://wonderful-mobile-docs.techtransthai.org/
   site: docs
   # The standalone website (https://github.com/wonderful-mobile/website). Must end with "/".
-  website_url: !ENV [WEBSITE_URL, "https://wonderful-mobile.techtransthai.org/"]
+  website_url: !ENV [WEBSITE_URL, "https://wonderful-mobile.github.io/website/"]
   logo: https://dl.techtransthai.org/resources/icons/wonderful-mobile.svg
   github: https://github.com/wonderful-mobile
   header_links:
@@ -50,6 +53,8 @@ extra:
       url: download/
     - title: Tools and Patches
       url: tools/
+    - title: Team
+      url: team/
   footer: Wonderful Mobile is a TechTransThai project. Content licensed under CC BY-SA 4.0.
 
 markdown_extensions:

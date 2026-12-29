@@ -8,6 +8,8 @@ repository, next to the source they build.
 
 ## What is included
 
+The table covers the standard scripts. The [A23 6.1 branch](building.md#a23-61) uses `wonderful/build.sh` and a separately installed Android Clang toolchain.
+
 | Tool | What it does |
 |---|---|
 | `run.sh` | Asks which root manager you want, then builds |

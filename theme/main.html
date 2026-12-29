@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#323232" media="(prefers-color-scheme: dark)">
   {%- if page and page.canonical_url %}
-  <link rel="canonical" href="{{ page.canonical_url }}">
+  <link rel="canonical" href="{{ config.extra.canonical_base ~ page.url }}">
   {%- endif %}
   <link rel="icon" href="{{ config.extra.logo }}">
   <link rel="stylesheet" href="{{ 'css/wonderful.css'|url }}">
@@ -136,7 +136,12 @@
   {%- endif %}
   {% endblock %}
 
-  <footer class="footer">{{ config.extra.footer }}</footer>
+  <footer class="footer">
+    <a href="https://wonderful-mobile.github.io/website/">Website</a> ·
+    <a href="https://wonderful-mobile-docs.techtransthai.org/">Docs</a> ·
+    <a href="https://wonderful-mobile.github.io/docs/">Docs mirror</a>
+    <div>{{ config.extra.footer }}</div>
+  </footer>
   {% block scripts %}{% endblock %}
 </body>
 </html>

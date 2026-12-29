@@ -4,6 +4,8 @@ Documentation for [Wonderful Mobile](https://www.techtransthai.org/core/wonderfu
 a TechTransThai project building custom Android kernels, Wonderful Kernel
 Manager, and the open-source build tools and patches behind them.
 
+[Releases and known issues](releases.md) · [Troubleshooting](troubleshooting.md) · [Build the A23 6.1 kernel](tools/building.md#a23-61)
+
 ## Wonderful Kernel
 
 Custom Android kernels tuned per platform from upstream and OEM kernel source.

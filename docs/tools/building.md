@@ -1,8 +1,6 @@
 # Building the kernel
 
-Every Wonderful Kernel repository ships its own `build.sh` and `shell.nix` that
-automatically download the matching compiler, apply Wonderful's configuration
-and patches, and pack a flashable AnyKernel3 zip into `dist/`.
+Select your device and Linux version first. The Galaxy A23 5G has separate 5.4 and 6.1 build paths. Its 6.1 branch needs a preinstalled Android Clang toolchain and uses `wonderful/build.sh`.
 
 ## What you need
 
@@ -87,10 +85,12 @@ Scripted examples:
 
 ---
 
-## Samsung Galaxy A23 5G (`a23xq`)
+## Galaxy A23 5G · Linux 5.4.254 Beta {: #samsung-galaxy-a23-5g-a23xq }
+
+These commands apply to **Linux 5.4.254**. For Linux 6.1.145, use the [experimental build guide](#a23-61).
 
 ```bash
-git clone https://github.com/wonderful-mobile/android_kernel_samsung_a23xq.git
+git clone -b wonderful-fourteen https://github.com/wonderful-mobile/android_kernel_samsung_a23xq.git
 cd android_kernel_samsung_a23xq
 
 # Interactive prompt (uses Nix automatically when available):
@@ -121,7 +121,74 @@ Root drivers on Samsung targets are pinned to tested commits (`KSUN_REF`,
 are removed after the build finishes so `git status` stays clean. If a build is
 interrupted, run `./build.sh --cleanup`.
 
+## Galaxy A23 5G · Linux 6.1.145 Experimental {: #a23-61 }
+
+Use the [wonderful-6.1-experiment branch](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/tree/wonderful-6.1-experiment) for the Snapdragon Galaxy A23 5G (`a23xq`). Its build script lives under `wonderful/`. The 5.4 instructions and flags are different.
+
+!!! warning "Choose the output before you build"
+    An ordinary build creates a kernel-only AnyKernel3 ZIP for an already compatible 6.1 stack. It cannot switch a phone from 5.4 to 6.1. A Droidspaces build stops after compiling the kernel and modules. Neither command creates the private four-partition Smart installer.
+
+### Prepare a Linux build environment
+
+Use a clean, dedicated x86-64 Linux checkout. The script temporarily modifies driver files and restores them on exit. On Ubuntu or Debian, install the host tools.
+
+```bash
+sudo apt update
+sudo apt install -y build-essential bc bison flex git perl python3 openssl \
+  libssl-dev libelf-dev zlib1g-dev pkg-config dwarves libncurses-dev \
+  zip unzip cpio lz4 device-tree-compiler zstd rsync kmod
+git clone --single-branch --branch wonderful-6.1-experiment \
+  https://github.com/wonderful-mobile/android_kernel_samsung_a23xq.git a23-6.1
+cd a23-6.1
+bash wonderful/build.sh --help
+```
+
+The script expects Android Clang **r522817** (18.0.1) in
+`~/.cache/wonderful/toolchains/clang-r522817`. If it is missing, get the prebuilt toolchain from [AOSP](https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/android15-release/clang-r522817/).
+
+```bash
+export TOOLCHAIN_DIR="$HOME/.cache/wonderful/toolchains/clang-r522817"
+if [ ! -x "$TOOLCHAIN_DIR/bin/clang" ]; then
+  tools="$HOME/.cache/wonderful/aosp-clang-android15"
+  git clone --depth=1 --filter=blob:none --sparse --branch android15-release \
+    https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86 "$tools"
+  git -C "$tools" sparse-checkout set clang-r522817
+  export TOOLCHAIN_DIR="$tools/clang-r522817"
+fi
+"$TOOLCHAIN_DIR/bin/clang" --version
+```
+
+Keep this shell open. If you already have Clang elsewhere, set `TOOLCHAIN_DIR` to the directory containing `bin/clang`. The build script fetches the selected root driver and, for a ZIP build, AnyKernel3.
+
+### Option A · Build the kernel ZIP
+
+```bash
+bash wonderful/build.sh --root ksun --jobs 8
+(cd dist && sha256sum -c Wonderful-*-Linux-6.1.145-*-NoMount.zip.sha256)
+```
+
+The default `ksun` build includes KernelSU Next and SUSFS. Alternatives are `--root none`, `--root sukisu` and `--root bakasu`. NoMount is built in. Leave the original vendor graphics driver in place. Reduce `--jobs` if memory is limited.
+
+Keep the ZIP, its SHA-256 file and the matching `.modules/` directory together in `dist/`. A clean build can generate a new module signing key. Verify the module set and the installed vendor, vendor_boot and DTBO against the [paired vendor guide](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/blob/wonderful-6.1-experiment/wonderful/PAIRED-VENDOR.md) before considering installation. Keep private signing keys out of packages.
+
+### Option B · Build the Droidspaces test kernel
+
+Use a separate clean checkout for this option. For a boot-only update, set `A23_VENDOR_CERT` to the **public certificate matching the modules already on the phone**. Replace the example path. If the certificate is unavailable, omit that variable only for offline compilation and treat the output as unverified.
+
+```bash
+A23_VENDOR_CERT=/path/to/module-cert.pem \
+  bash wonderful/build.sh --root ksun --droidspaces --jobs 8
+cat out/kernel/include/config/kernel.release
+sha256sum out/kernel/arch/arm64/boot/Image
+```
+
+Expected release is `6.1.145-android14-0-a23xq`. The raw `Image`, modules and `out/kernel/Module.symvers` are inputs for checking driver compatibility. The raw image is not a flashable boot partition. A ZIP left over from an earlier build does not contain this build.
+
+The [Smart installer guide](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/tree/wonderful-6.1-experiment/wonderful/migration) describes the separate, device-specific packaging and recovery tests. It requires verified private images and pinned hashes. A fresh checkout alone cannot reproduce the tested package.
+
 ## Troubleshooting
+
+The generic script flags below apply only to branches that provide them. On A23 6.1 check `bash wonderful/build.sh --help`, the compiler directory and the module certificate first.
 
 | Problem | Fix |
 |---|---|

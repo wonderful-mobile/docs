@@ -18,6 +18,8 @@ flashing.
 
 ## Stock and third-party kernels
 
+The download above is the public **beta1** release. The access tips and monitoring layout below describe **beta2 testing**. Some controls depend on the kernel, drivers and granted permissions.
+
 On a kernel such as `6.1.138-android14-11-g0c3d559bcd85-ab14529422`, Overview shows **Linux 6.1.138** and the current access level. Open **Features** for the detected drivers. Manager only shows Wonderful build verification when the kernel provides the required metadata.
 
 | Access | Available features |
@@ -31,15 +33,18 @@ On a kernel such as `6.1.138-android14-11-g0c3d559bcd85-ab14529422`, Overview sh
 
 **Hardware bypass charging** requests charge suspension on a supported charger. The battery may still contribute power under load. A switch state by itself cannot establish electrical isolation.
 
-## Testing 1.0.0-beta2 on the Galaxy A23 5G
+## Testing 1.0.0-beta2 on the Galaxy A23 5G {: #beta2 }
 
 - Pick Balanced on first launch. The app keeps saved A23 tuning and boot settings separate by kernel release. Export a fresh profile after changing kernel lines. Older files without matching kernel information cannot be imported on A23.
-- Under **Monitor**, run the same CPU or GPU probe several times. Compare median and p95 duration, then export CSV or JSON locally. Lower times are better.
-- Start the live monitor to record recent FPS, frame time, battery and sleep intervals. Floating FPS requires Android’s display-over-other-apps permission. The low FPS estimates need at least 100 and 1,000 sampled intervals. Gaps and changes between frame sources limit comparisons.
+- Open **Benchmarks & FPS** from Overview or the **⋮** menu. Run the same CPU or GPU probe several times. Compare median and p95 duration, then export CSV or JSON locally. Lower times are better.
+- **Monitor & RAM Cleaner** shows memory stalls over 10 seconds and multi-generation LRU status when available. Eviction and refault counts cover recent generations and may fall as older samples expire.
+- Start the live monitor in **Benchmarks & FPS** with root or Shizuku to record recent FPS, frame time, battery and sleep intervals. Floating FPS requires Android’s display-over-other-apps permission. The low FPS estimates need at least 100 and 1,000 sampled intervals. Gaps and changes between frame sources limit comparisons.
 - Battery measurements include other processes running while an app is in front. Charge-counter estimates can be missing or noisy. Sleep estimates use elapsed time minus uptime. The monitor never wakes the phone for an exact sample.
 - The optional 80% charge schedule lasts for one monitor session and follows local time. It checks on wake and preserves a lower cap. Stop normally to restore the previous limits. Check **Power** after an unexpected shutdown.
 - On compatible builds, per-game controls can lower CPU and GPU floors during light scenes. The earlier thermal fallback uses Balanced at Android’s Light status. Device thermal limits remain active.
 - If boot tuning is interrupted, the guard disables automatic tuning on the next attempt. Keep a separate recovery backup. The guard cannot fix a kernel failure before Android starts.
+
+The namespace check looks for PID, mount, UTS and IPC support. A full Droidspaces distribution may require additional features. Use [TWRP for A23 migrations](../wonderful-kernel/samsung-a23xq.md#smart). Manager’s AnyKernel3 flasher cannot replace the four partitions.
 
 ### Thermal throttling on Galaxy A23 5G
 

@@ -182,7 +182,10 @@ straight into TWRP.
 
 ## Samsung Galaxy A23 5G (`a23xq`) {: #samsung-galaxy-a23-5g }
 
-Applies to **SM-A236B, SM-A236E** and other unlockable `a23xq` models running
+!!! warning "First installation on the original Linux 5.4 vendor only"
+    Check [A23 compatibility](samsung-a23xq.md#compatibility) before unlocking or erasing anything. For an existing installation, use [Upgrade](upgrade.md). For a private Smart package, use [Smart installer and rollback](samsung-a23xq.md#smart). Never format Data to update or restore a Smart transaction.
+
+Applies to **SM-A236B, SM-A236E** running
 **stock One UI 6, GSIs or One UI ports**. Download your matching stock firmware
 from [samfw.com](https://samfw.com/) before starting so you can always recover.
 
@@ -413,6 +416,8 @@ Go to Settings → About phone → Software information (or Android version) →
 **Kernel version** and check that it contains `Wonderful` / `wonderful`.
 
 ## If the phone does not boot
+
+For an A23 Smart migration, follow [four-partition recovery](../troubleshooting.md#a23-recovery). The boot-only steps below apply to ordinary kernel ZIPs.
 
 - **Samsung (A23 5G / Exynos 9810):** hold **Volume Down + Power** to force a
   restart, then boot back into TWRP/OrangeFox (**Volume Up + Power** on A23 5G;

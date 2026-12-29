@@ -14,11 +14,13 @@ Next: [Install](install.md) · [Upgrade](upgrade.md) · [Wonderful Kernel Manage
 
 ## Devices {: #devices }
 
+The table lists public builds. For A23 5G testing, see [5.4 Beta and 6.1 Experimental](samsung-a23xq.md#testing).
+
 | Phone | Models | Codename | Kernel | ROM target | Manager support | Status |
 |---|---|---|---|---|---|---|
 | [Google Pixel 9 series](google-zumapro.md) | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a | `zumapro` | Linux 6.1.177 (GKI) | Stock Pixel ROM (AOSP may work) | **Full support** | Beta (`v1.0.0-beta1`) |
 | [Samsung Galaxy Note 9 / S9 / S9+](samsung-exynos9810.md) | SM-N960F/N, SM-G960F/N, SM-G965F/N | `exynos9810` | Linux 4.9.337 | One UI port ROMs | **Full support** | Beta (`v1.0.0-beta1`) |
-| [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E (any a23xq) | `a23xq` | Linux 5.4 (QGKI) | Stock One UI 6, GSIs, One UI ports | **Full support** | Beta (`v0.9.0`) |
+| [Samsung Galaxy A23 5G](samsung-a23xq.md) | SM-A236B, SM-A236E | `a23xq` | Linux 5.4 (QGKI) | Stock One UI 6, GSIs, One UI ports | **Full support** | Beta (`v0.9.0`) |
 
 All three supported platforms include Wonderful's root-only `prctl` supercall
 and ECDSA P-256 signed `build_info` verification in

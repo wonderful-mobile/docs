@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| Model | Tested on SM-A236B and SM-A236E; any `a23xq` model with an unlockable bootloader should work |
+| Model | Public 5.4 release tested on SM-A236B and SM-A236E |
 | Codename | `a23xq` |
 | SoC | Qualcomm Snapdragon 695 (2× Cortex-A78, 6× Cortex-A55, Adreno 619) |
 | Kernel | Linux 5.4.254 (QGKI) |
@@ -30,19 +30,34 @@
     controls, audited script modules, per-app profiles, CPU time-in-state, logs
     and kernel flasher.
 
-## Testing version 0.9.5
+## Choose the right package {: #compatibility }
 
-All eleven 0.9.5 packages include built-in NoMount v2.4.0. Manager shows **Built-in** on the Device page. Check **Settings → About phone → Software information → Kernel version** or run `uname -r` before choosing an archive.
+Check **Settings → About phone → Software information → Kernel version** or run `adb shell uname -r`. Confirm your vendor image separately from the firmware and installation records. One UI 6.1 is an Android skin version and can run on Linux 5.4.
 
-| Installed Linux version | ZIP name includes | Requirements |
-|---|---|---|
-| 5.4.254 | `Linux-5.4.254` | Matching stock vendor files. Seven builds including optional SUSFS. |
-| 6.1.145 | `Linux-6.1.145` | Experimental One UI 6.1 port with matching 6.1.145 vendor, vendor_boot and DTBO, supported LXS/TD4375 panel and original graphics module. Four builds. |
+| Current setup | Supported path |
+|---|---|
+| Linux 5.4.254 with the stock Android 14 One UI 6 vendor, including compatible GSIs and ports | [Public 0.9.0 downloads](#download) for SM-A236B/E. Follow [first install](install.md#samsung-galaxy-a23-5g) or [same-line upgrade](upgrade.md#same-variant). |
+| Rebuilt 5.4 vendor, including the private 0.9.5 Beta pair | Keep the exact paired kernel and modules. A public stock-vendor ZIP can break driver loading. |
+| Linux 6.1.145 Experimental | No public ZIP. Keep the matched vendor, vendor_boot, DTBO and original graphics driver. See [building 6.1](../tools/building.md#a23-61). |
+| Different ROM, unknown vendor or mixed partitions | Stop before flashing. Check the [recovery guide](../troubleshooting.md#a23-recovery). |
 
-!!! warning "Use the installed kernel line"
-    A ZIP replaces the kernel only. It cannot migrate between vendor stacks. Keep a working recovery and a complete matching backup before testing. Early boot SMMU faults are under investigation on the 6.1 port. The 6.1 kernel release string stays at `6.1.145-android14-0-a23xq` for module version matching. Matching the version alone does not guarantee that all vendor modules will load. Manager reads `0.9.5` from signed build information.
+## Testing version 0.9.5 {: #testing }
 
-Start with Balanced and leave Apply on Boot off while testing. With 5.4, Gaming uses Adaptive AdrenoBoost when available. With 6.1, native GPU boost is optional. Compare the same workload at similar temperatures before deciding whether to keep it.
+The private **5.4 Beta** and **6.1 Experimental** Droidspaces builds use KernelSU Next, SUSFS and NoMount 24. Both ran a minimal container with its own PID 1 on the SM-A236E. A complete Linux distribution, container networking and extended use remain unverified. The tested GPU bin retains its stock 840 MHz limit.
+
+The 5.4 build needs its matching set of 50 modules. The 6.1 build preserves `6.1.145-android14-0-a23xq` for driver compatibility. Check `uname -v` for the Wonderful build label. A warm restart passed, but earlier resets remain unexplained. See [known issues](../releases.md#testing).
+
+### Smart installer and rollback {: #smart }
+
+These instructions apply only to the private test packages for SM-A236E, bootloader `A236EXXSHEZI1` and the verified TWRP 3.7.1_12-0 image. The public AnyKernel3 ZIPs do not perform migrations.
+
+1. Verify the checksums and keep an independent off-device backup of personal data and the complete partition set. Keep **Restore Previous** accessible in recovery.
+2. In TWRP, check for at least 50% battery. Mount decrypted Data with writable `/data/adb` and leave Vendor unmounted. Reserve 1.5 GiB per full transaction or 160 MiB per boot-only transaction, plus the same space again for rollback.
+3. Install the matching Smart ZIP in TWRP. A full migration replaces **vendor, DTBO, vendor_boot and boot**, including the ramdisk. A compatible 6.1 update can replace boot alone. The 5.4 downgrade accepts only the verified image sets. Stop if any check fails.
+4. Record the backup path and wait for verification. Keep the receipts, backup storage and hidden history in `/data/adb`. Formatting Data destroys that history.
+5. To undo the last successful transaction, mount the same storage and install **Restore Previous**. A boot-only 6.1 update can restore an earlier 6.1 build. If the saved hashes no longer match, stay in recovery and [collect logs](../troubleshooting.md#a23-recovery).
+
+Only the 6.1 boot-only Smart path ran on the phone. The paired 5.4 images booted separately. The Beta ZIP, failure rollback and Restore Previous were tested using temporary files.
 
 ## Optimizations for Galaxy A23 5G on Linux 5.4
 
@@ -55,10 +70,10 @@ Start with Balanced and leave Apply on Boot off while testing. With 5.4, Gaming 
 
 ## Download {: #download }
 
-Pick a zip from the
-[GitHub release (`v0.9.0`)](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/tag/v0.9.0)
-(or older builds on
-[dl.techtransthai.org](https://dl.techtransthai.org/wonderful-mobile/Wonderful-Kernel/a23xq/)).
+!!! warning "Public Linux 5.4.254 builds only"
+    Confirm the [vendor requirements](#compatibility) first. Do not install these files on Linux 6.1 or a rebuilt 5.4 vendor.
+
+The [GitHub release for v0.9.0](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/tag/v0.9.0) includes a `.sha256` file for each ZIP. [Check the digest](../releases.md#checksums) before installing.
 Not sure which variant? See [Root managers](root-managers.md).
 
 | Variant | Root manager | SUSFS | Channel | Zip (`v0.9.0`) |
@@ -87,14 +102,16 @@ or [Upgrade](upgrade.md).
 
 ## Known issues
 
-None reported for the current release. Report problems on
+Check [release limitations](../releases.md) and [troubleshooting](../troubleshooting.md). Report problems on
 [GitHub](https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/issues)
 or in the [Telegram chat](https://t.me/wonderful_mobile_chat).
 
 ## Build it yourself
 
+For **6.1 Experimental**, follow the [separate 6.1 instructions](../tools/building.md#a23-61). The commands below build **5.4**.
+
 ```bash
-git clone https://github.com/wonderful-mobile/android_kernel_samsung_a23xq.git
+git clone -b wonderful-fourteen https://github.com/wonderful-mobile/android_kernel_samsung_a23xq.git
 cd android_kernel_samsung_a23xq
 ./run.sh
 ```
